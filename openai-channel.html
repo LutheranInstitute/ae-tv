@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#08100b"><title>OPENAI · æ Studio · CH 33</title>
+<style>
+html {background:#08100b;color:#ecf4ec;font:1rem/1.6 system-ui,Arial,sans-serif}body{margin:0}
+header{padding:.65rem 1rem;border-bottom:1px solid #304d39;color:#c5e5bd;font:700 .74rem/1.5 monospace;letter-spacing:.1em}
+main{max-width:40rem;margin:auto;padding:2.1rem 1rem 2.6rem}h1{font-size:2.35rem;font-size:clamp(2.15rem,8vw,4.2rem);line-height:1.01;letter-spacing:-.045em;margin:.55rem 0 1rem;color:#edffeb}
+h2{font-size:1.1rem;color:#ffe085;margin:1.7rem 0 .45rem}
+p{margin:.45rem 0 1rem}ol,ul{padding-left:1.3rem}li{margin:.45rem 0}a{color:#b9f3ba;text-underline-offset:3px}
+a:focus{outline:2px solid #ffe085;outline-offset:3px}
+.eyebrow{color:#ffe085;font:700 .8rem monospace;letter-spacing:.13em}
+.lead{font-size:1.1rem}.thesis{border-left:2px solid #ffe085;padding-left:.8rem;font-weight:700;color:#edffeb}
+footer{border-top:1px solid #304d39;padding-top:1rem;color:#b9cbbe;font-size:.85rem}.paths{line-height:1.85}
+
+/* The same script is readable without JavaScript. */
+header{background:#08100b}
+main{font-size:1.15rem;font-size:clamp(1.1rem,3.8vw,1.45rem);line-height:1.62}
+.enhanced header{position:sticky;top:0;z-index:2}
+[hidden]{display:none!important}
+#prompter-controls{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap;margin-top:.45rem;letter-spacing:0;font:600 .86rem system-ui,Arial,sans-serif}
+#prompter-controls button,#prompter-controls select{min-height:44px;border:1px solid #52715b;border-radius:5px;background:#14251a;color:#eef8ee;padding:0 .55rem;font:inherit}
+#prompter-controls button{cursor:pointer}#prompter-controls button:first-child{min-width:74px;color:#08100b;background:#b9f3ba}
+#prompter-controls label{display:inline-flex;align-items:center;gap:.3em}
+#prompter-controls :focus-visible{outline:2px solid #ffe085;outline-offset:2px}
+@media(max-width:350px){.enhanced header{padding:.4rem .6rem}#prompter-controls{gap:.35rem}}
+</style></head><body>
+<header>aiPODCAST.me · æ TV &nbsp; / &nbsp; CH 33 &nbsp; / &nbsp; OPENAI
+<div id="prompter-controls" role="group" aria-label="Teleprompter controls" hidden>
+<button type="button" id="scroll-play">Play</button>
+<label for="scroll-speed">Speed <select id="scroll-speed"><option value="20">Slow</option><option value="34" selected>Normal</option><option value="60">Fast</option></select></label>
+<button type="button" id="scroll-reset">Restart</button>
+</div></header>
+<main>
+<p class="eyebrow">æ:///ontology · AGENTIC ENVIRONMENTS</p>
+<h1>æ Studio</h1>
+<p class="lead">A human-sovereign operating environment for artificial intelligence.</p>
+<p>æ Studio brings agents, models, skills, tools, machines and digital environments together under one human principal. It is not simply another chatbot. Its purpose is to turn human intention into controlled, verifiable action.</p>
+<p class="thesis">Many agents. One principal.<br>Context may propagate. Authority does not.</p>
+<h2>From intention to evidence</h2>
+<ol>
+<li><strong>Intention.</strong> A person describes what they want accomplished.</li>
+<li><strong>Orchestration.</strong> æ Studio selects and composes relevant capabilities.</li>
+<li><strong>Human approval.</strong> The person reviews scope, permissions and proposed effects.</li>
+<li><strong>Execution.</strong> Authorized, connected systems carry out bounded tasks.</li>
+<li><strong>Witness.</strong> Results are checked and supported by evidence and receipts.</li>
+</ol>
+<p>Instead of one conversation and one assistant, æ Studio is designed around multiple environments and specialist agents. It puts proposed actions up for review and makes their results inspectable.</p>
+<h2>GPT Fleet · current state</h2>
+<p>83 GPT-related resources were discovered across education, LATAM, theology, engineering, commerce and media. That is not a count of owned GPTs or connected agents. The composer exists in source; live agent-to-agent execution is not connected.</p>
+<h2>Where æ Studio exists</h2>
+<ul class="paths">
+<li><strong>Chat cockpit.</strong> Compose and review environments in conversation.</li>
+<li><a href="https://yael-mendez.teologia-7508.chatgpt.site" target="_blank" rel="noopener">æ Studio · Existing Site ↗</a></li>
+<li><a href="https://github.com/MYaelMendez/MYaelMendez.github.io/tree/gh-pages/ae" target="_blank" rel="noopener">æ Studio · Engineering source ↗</a></li>
+<li><a href="https://commandprompt-ae-ontology.static.hf.space/#film" target="_blank" rel="noopener">æ Ontology · film and map ↗</a></li>
+</ul>
+<p>These are complementary expressions of the product, not yet one synchronized runtime.</p>
+<p lang="es"><strong>En español:</strong> tú expresas la intención; los agentes proponen. Tú revisas y autorizas. Los sistemas conectados ejecutan solo lo aprobado. El resultado se comprueba con evidencia: un recibo no da permiso.</p>
+<p><strong>You are not watching. You are operating.</strong><br><span class="eyebrow">&gt;_ AI FOR GOOD</span></p>
+<footer>Canal independiente de æ TV sobre nuestro trabajo con OpenAI. No es un canal oficial de OpenAI. Esta página no ejecuta agentes.</footer>
+</main><script>
+(function () {
+  'use strict';
+  var play=document.getElementById('scroll-play');
+  var speed=document.getElementById('scroll-speed');
+  var reset=document.getElementById('scroll-reset');
+  var controls=document.getElementById('prompter-controls');
+  var root=document.scrollingElement||document.documentElement;
+  var active=false,frame=0,last=null,position=0;
+  function scrollToY(y){window.scrollTo(0,Math.round(y));}
+  function stop(){
+    active=false;last=null;
+    if(frame)window.cancelAnimationFrame(frame);
+    frame=0;play.textContent='Play';
+  }
+  function limit(){return Math.max(0,root.scrollHeight-root.clientHeight);}
+  function tick(now){
+    if(!active)return;
+    if(last===null)last=now;
+    position=Math.min(limit(),position+Number(speed.value)*Math.min(100,now-last)/1000);
+    last=now;scrollToY(position);
+    if(position>=limit()){stop();return;}
+    frame=window.requestAnimationFrame(tick);
+  }
+  if(!window.requestAnimationFrame||!window.cancelAnimationFrame)return;
+  play.addEventListener('click',function(){
+    if(active){stop();return;}
+    position=root.scrollTop;
+    if(position>=limit()-1){scrollToY(0);position=0;}
+    active=true;last=null;play.textContent='Pause';
+    frame=window.requestAnimationFrame(tick);
+  });
+  reset.addEventListener('click',function(){stop();scrollToY(0);});
+  window.addEventListener('wheel',stop);
+  document.querySelector('main').addEventListener('touchstart',stop);
+  document.addEventListener('keydown',function(e){
+    if(e.target===document.body||e.target===document.documentElement||e.target.tagName==='A'){
+      if(/^(ArrowUp|ArrowDown|PageUp|PageDown|Home|End| )$/.test(e.key))stop();
+    }
+  });
+  document.addEventListener('visibilitychange',function(){if(document.hidden)stop();});
+  document.documentElement.classList.add('enhanced');
+  controls.hidden=false;
+})();
+</script></body></html>

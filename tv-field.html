@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#080e0b"><title>aiPODCAST.me · æ TV Field</title>
+<style>
+:root{color-scheme:dark;--bg:#080e0b;--line:#2d4336;--dim:#9fb5a5;--ink:#e3efe1;--green:#bfdfa0;--gold:#f0bf76;font:15px/1.35 system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink)}[hidden]{display:none!important}main{width:min(100%,1000px);margin:auto;padding:0 12px 14px}a{color:var(--green);text-underline-offset:3px}button{color:inherit;background:#15211a;border:1px solid var(--line);border-radius:6px;cursor:pointer;font:inherit;padding:5px 8px;min-height:40px}a:focus-visible,button:focus-visible,canvas:focus-visible{outline:2px solid var(--gold);outline-offset:2px}button[aria-pressed=true]{color:#142216;background:var(--green)}
+header{min-height:30px;display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line);white-space:nowrap;font:700 11px ui-monospace,monospace;letter-spacing:.04em}header a{text-decoration:none}.railfill{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;color:var(--dim)}#mode{color:var(--gold)}
+.field{position:relative;height:clamp(250px,48svh,500px);min-width:0;overflow:hidden;border-bottom:1px solid var(--line);background:radial-gradient(ellipse at 50% 52%,#203529,#0a110e 72%);isolation:isolate}
+#stage{position:absolute;inset:0}canvas{display:block;width:100%;height:100%;touch-action:pan-y;cursor:grab}canvas:active{cursor:grabbing}#stage canvas{touch-action:none}.hud{position:absolute;inset:0;pointer-events:none;z-index:2;display:flex;justify-content:space-between;padding:12px 8px}.hud h1{margin:0;font-size:clamp(25px,7vw,39px);letter-spacing:-.05em}.hud p{margin:3px 0;color:var(--dim);font:600 10px ui-monospace,monospace;letter-spacing:.08em}.hud .controls{position:absolute;right:8px;bottom:9px;display:flex;gap:4px;pointer-events:auto}.hud button{font:600 11px ui-monospace,monospace;min-height:35px}.now{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:10px 0 6px}.now h2{margin:0;font-size:18px}.now a{font-size:12px;white-space:nowrap}.read{font:600 11px ui-monospace,monospace;color:var(--dim)}
+nav{display:flex;gap:5px;flex-wrap:wrap}nav button{min-height:34px;font-size:12px}ul{list-style:none;margin:6px 0 0;padding:0}li{min-height:40px;border-top:1px solid var(--line);display:grid;grid-template-columns:38px minmax(0,1fr) auto;align-items:center;gap:6px}.n{color:var(--gold);font:700 12px ui-monospace,monospace}.play{padding:9px 0;font-size:13px;white-space:nowrap}
+html[data-home-field] header,html[data-home-field] .hud>div:first-child{display:none}
+html[data-home-field] .field{height:clamp(218px,48svh,424px)}
+html[data-home-field] #stage canvas{touch-action:pan-y}
+html[data-home-field] .hud button,html[data-home-field] nav button{min-height:44px}
+
+/* The standalone field is the tuning surface. The homepage embed keeps its layout. */
+.stand-controls{display:none}
+html:not([data-home-field]) main{width:min(100%,1280px);padding:0 max(12px,env(safe-area-inset-left)) max(14px,env(safe-area-inset-bottom))}
+html:not([data-home-field]) header{min-height:44px;padding:0 4px}
+html:not([data-home-field]) .field{height:calc(100vh - 46px);height:calc(100svh - 46px);min-height:300px;border:1px solid var(--line)}
+html:not([data-home-field]) .hud>div:first-child{display:none}
+html:not([data-home-field]) .hud .controls{top:8px;bottom:auto}
+html:not([data-home-field]) .hud button{min-height:44px}
+html:not([data-home-field]) #fallback{touch-action:none}
+html:not([data-home-field]) .stand-controls{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;position:absolute;bottom:0;left:0;right:0;z-index:3;padding:10px 8px max(10px,env(safe-area-inset-bottom));background:#0a110ef7;border-top:1px solid var(--line);font:700 11px ui-monospace,monospace}
+.stand-controls span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--gold)}
+.stand-controls a{display:inline-flex;align-items:center;padding:0 7px;min-height:44px;white-space:nowrap}
+#guidePanel{scroll-margin-top:8px}
+#guidePanel:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style></head><body><main>
+<header><a href="https://myaelmendez.github.io/aipodcast_me/discover.html" target="_blank" rel="noopener">aiPODCAST.me</a><span class="railfill">æ TV / DISCOVER FIELD</span><span id="mode">3D FIELD</span><a id="back" href="./tv.html">TV ↗</a></header>
+<section class="field" aria-label="Discover: select a channel cluster">
+<canvas id="fallback" tabindex="0" aria-label="3D projected field. Arrow keys orbit; category buttons select a cluster."></canvas><div id="stage" hidden></div>
+<div class="hud"><div><p>æ📺 / TUNING SURFACE</p><h1>Discover field</h1><p id="totals"></p></div><div class="controls"><button id="orbit" aria-pressed="false">AUTO ORBIT</button><button id="next">NEXT</button><button id="reset">RESET</button></div></div>
+<div class="stand-controls"><span id="fieldCategory" aria-live="polite"></span><div><a id="quickTune" hidden></a><a href="#guidePanel" id="allChannels">Guide ↓</a></div></div>
+</section>
+<section id="guidePanel" aria-label="Channel guide" tabindex="-1">
+<div class="now"><div><h2 id="category"></h2><span id="status" class="read" aria-live="polite"></span></div><a href="./category-manager.html?view=plaeyr">Manage categories ↗</a></div>
+<nav id="categoryButtons" aria-label="Category clusters"></nav>
+<ul id="channels" aria-label="Channels in selected category"></ul>
+</section>
+</main>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.webgpu.js","three/webgpu":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.webgpu.js","three/tsl":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.tsl.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="application/json" id="seed">{"_molt":"æ TV · el caparazón. Haz 🦀 molt de este Space y edita solo este archivo: tu lineup sale al aire. Cada canal: grupo, emoji, nombre, que, pagina y uno de embed (una página o video en iframe) o audio (stream mp3/aac). El primero abre por defecto; ?ch=N sintoniza otro.","canales":[{"grupo":"PORTADA","emoji":"🦞","nombre":"Why the lobster emojis?","que":"CLI🏪LLC · la portada, en autoplay sin sonido","embed":"https://www.youtube.com/embed/en6Ls_7XCzU?playsinline=1&autoplay=1&mute=1","pagina":"https://youtu.be/en6Ls_7XCzU"},{"grupo":"CINE","emoji":"📺","nombre":"PLÆYR · Enquiridión","que":"Teología.ai · cuatro películas 9:16 selladas","embed":"https://teologia-plaeyr.static.hf.space/index.html","pagina":"https://huggingface.co/spaces/Teologia/plaeyr"},{"grupo":"CINE","emoji":"🎬","nombre":"PLÆYR","que":"Rust × WASM dibuja cada píxel","embed":"https://commandprompt-plaeyr.static.hf.space/index.html","pagina":"https://huggingface.co/spaces/CommandPrompt/plaeyr"},{"grupo":"CINE","emoji":"🏙️","nombre":"æCiudad · Seúl","que":"Ciudades por receta en Rust/WASM","embed":"https://commandprompt-plaeyr.static.hf.space/files/city.html","pagina":"https://huggingface.co/spaces/CommandPrompt/plaeyr"},{"grupo":"CINE","emoji":"🧠","nombre":"æArc · el vado","que":"Agentes con autoridad æ0–æ3 y recibos","embed":"https://commandprompt-plaeyr.static.hf.space/files/arc.html","pagina":"https://huggingface.co/spaces/CommandPrompt/plaeyr"},{"grupo":"CINE","emoji":"📜","nombre":"ScrollGenius 3000","que":"Teleprompter para la voz de los films 9:16","embed":"https://commandprompt-scrollgenius-3000-pro-max-deluxe.static.hf.space/index.html","pagina":"https://huggingface.co/spaces/CommandPrompt/scrollgenius-3000-pro-max-deluxe"},{"grupo":"RADIO","emoji":"📻","nombre":"MPR News","que":"Minnesota Public Radio · KNOW 91.1","audio":"https://nis.stream.publicradio.org/nis.mp3","pagina":"https://www.mprnews.org/listen"},{"grupo":"RADIO","emoji":"🎸","nombre":"The Current","que":"Minnesota Public Radio · KCMP 89.3","audio":"https://current.stream.publicradio.org/current.aac","pagina":"https://www.thecurrent.org/"},{"grupo":"RADIO","emoji":"🎻","nombre":"YourClassical MPR","que":"Minnesota Public Radio · clásica","audio":"https://cms.stream.publicradio.org/cms.mp3","pagina":"https://www.yourclassical.org/"},{"grupo":"RADIO","emoji":"📻","nombre":"NPR · Texas Public Radio","que":"KSTX · radio en vivo","audio":"https://playerservices.streamtheworld.com/api/livestream-redirect/KSTXFM.mp3","pagina":"https://www.tpr.org/tpr-app"},{"grupo":"PÆGR","emoji":"📟","nombre":"PÆGR Holomesh","que":"Pager 4D OpenSourceWare, sin GPU","embed":"https://commandprompt-paegr-holomesh.static.hf.space/index.html","pagina":"https://huggingface.co/spaces/CommandPrompt/paegr-holomesh"},{"grupo":"PÆGR","emoji":"📟","nombre":"PÆGR Sideways","que":"Gira un teléfono viejo y ponlo a trabajar","embed":"https://commandprompt-paegr-sideways.static.hf.space/index.html","pagina":"https://huggingface.co/spaces/CommandPrompt/paegr-sideways"},{"grupo":"SÍMBOLOS","emoji":"😊","nombre":"æ.store","que":"Rosetta Unicode del registro de emoji Æ","embed":"https://commandprompt-ae-emoji-store.static.hf.space/index.html","pagina":"https://huggingface.co/spaces/CommandPrompt/ae-emoji-store"},{"grupo":"SÍMBOLOS","emoji":"🗣️","nombre":"Neuromitosis · Voz","que":"La voz para Unicode","embed":"https://commandprompt-neuromitosis-voice.static.hf.space/index.html","pagina":"https://huggingface.co/spaces/CommandPrompt/neuromitosis-voice"},{"grupo":"SÍMBOLOS","emoji":"🏛️","nombre":"Algebræ","que":"El Álgebra de Yael · siete estructuras","embed":"https://commandprompt-algebrae.static.hf.space/index.html","pagina":"https://huggingface.co/spaces/CommandPrompt/algebrae"},{"grupo":"ESTÁNDARES","emoji":"📦","nombre":"llm.store","que":"Agentes .llm llm/1 firmados con OMS","embed":"https://commandprompt-llm-store.static.hf.space/index.html","pagina":"https://huggingface.co/spaces/CommandPrompt/llm.store"},{"grupo":"ESTÁNDARES","emoji":"🧿","nombre":"æ ontology","que":"El hub æ://: mundos, principios, relaciones","embed":"https://commandprompt-ae-ontology.static.hf.space/index.html","pagina":"https://huggingface.co/spaces/CommandPrompt/ae-ontology"},{"grupo":"ESTÁNDARES","emoji":"📐","nombre":"Design Viewport","que":"La pantalla manda: el recetario Diva","embed":"https://teologia-design-viewport.static.hf.space/index.html","pagina":"https://huggingface.co/spaces/Teologia/design-viewport"},{"grupo":"CASA","emoji":"🧿","nombre":"NEUROMITOSIS","que":"La puerta de entrada pública a æ Home","embed":"https://commandprompt-neuromitosis-com.static.hf.space/index.html","pagina":"https://huggingface.co/spaces/CommandPrompt/NEUROMITOSIS.com"},{"grupo":"CASA","emoji":"🧩","nombre":"æ Advent","que":"12 días · 24 estrellas · acertijos de computación","embed":"https://lutheraninstitute.github.io/ae-advent/","pagina":"https://lutheraninstitute.github.io/ae-advent/"},{"grupo":"CASA","emoji":"🛸","nombre":"æ Studio","que":"El estudio de Yæl Méndez · the æ boy","embed":"https://myaelmendez.github.io/","pagina":"https://myaelmendez.github.io/"},{"grupo":"CASA","emoji":"⚙️","nombre":"Agentic Environments","que":"Haz tuyo tu entorno · cabina de skills æ","embed":"https://myaelmendez.github.io/ae/","pagina":"https://myaelmendez.github.io/ae/"},{"grupo":"CINE","emoji":"🎬","nombre":"Film Reel 001 · Abre el taller","que":"#OSW · 90 s · Neuromitosis · filmreel.llm","embed":"https://commandprompt-ae.static.hf.space/filmreel.html","pagina":"https://commandprompt-ae.static.hf.space/filmreel.html"},{"grupo":"CINE","emoji":"🌊","nombre":"FRONTIER 001 · La fábrica que aprende","que":"38 segundos · voz wæsm · oleaje desde 0:00 · #OSW","embed":"https://commandprompt-frontier-001.static.hf.space/index.html","pagina":"https://commandprompt-frontier-001.static.hf.space/index.html"},{"grupo":"CINE","emoji":"📟","nombre":"VÆWPORT 002 · La cabina que se duplica","que":"32 segundos · voz wæsm · #OSW","embed":"https://commandprompt-vaewport-002.static.hf.space/index.html","pagina":"https://commandprompt-vaewport-002.static.hf.space/index.html"},{"grupo":"PÆGR","emoji":"🔬","nombre":"æ://space · Atlas 4D","que":"PLÆYR · atlas interactivo Rust/WASM · 102 direcciones","embed":"https://myaelmendez.github.io/plaeyr-atlas/","pagina":"https://myaelmendez.github.io/plaeyr-atlas/"},{"grupo":"PÆGR","emoji":"🪽","nombre":"Teknium 2026 · Hermes Agent","que":"Caso de estudio independiente · Atlas 4D · 64 lanzamientos y sus fuentes","embed":"https://commandprompt-ae.static.hf.space/teknium-2026.html","pagina":"https://commandprompt-ae.static.hf.space/teknium-2026.html"}]}</script>
+<script>
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id), defaultGuide=JSON.parse($('seed').textContent);
+const offline=!/^https?:$/.test(location.protocol);
+const publicHost='https://commandprompt-ae.static.hf.space/';
+const homeOrigin='https://myaelmendez.github.io';
+const homeEmbed=window.parent!==window && document.referrer.startsWith(homeOrigin+'/') && new URLSearchParams(location.search).get('embed')==='home';
+if(homeEmbed)document.documentElement.dataset.homeField='';
+const params=new URLSearchParams(location.search), reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const hex=[0xdfba73,0x89d9a1,0x75c9eb,0xe2a8bf,0xbdb5f4,0xf0a879,0xc4dd87,0x79d0c2,0x80abe6];
+const toHex=n=>'#'+n.toString(16).padStart(6,'0'), fmt=n=>String(n).padStart(2,'0');
+const clean=s=>typeof s==='string'&&s.trim().length&&s.trim().length<=36&&!/[\u0000-\u001f\u007f\u202a-\u202e\u2066-\u2069]/.test(s);
+const idOK=x=>typeof x==='string'&&/^c[0-9a-z]{1,26}$/.test(x);
+let guide=defaultGuide, tv=new URL('tv.html',offline?publicHost:location.href), categories=[], selected=0, angle=-.46, tilt=.36, auto=homeEmbed&&!reduce, backend=null, hit=[], drag=null;
+let didSelect=false, draft=false, guideMode='Bundled guide', last=0;
+const canvas=$('fallback'), ctx=canvas.getContext('2d');
+const cap=n=>Math.min(48,n);
+const parsedChannel=()=>{const value=params.get('ch');return value&&/^\d{1,3}$/.test(value)?Number(value):null;};
+function getCats(g){
+ const rows=g.canales.map((c,i)=>({name:c.nombre,n:i+1,group:clean(c.grupo)?c.grupo.trim():'Uncategorized'}));
+ const map=new Map(), gOrder=Array.isArray(g._aeCategoryOrder)?g._aeCategoryOrder:[];
+ for(const name of gOrder.slice(0,48))if(clean(name)&&!map.has(name.trim()))map.set(name.trim(),[]);
+ for(const row of rows){if(!map.has(row.group))map.set(row.group,[]);map.get(row.group).push(row);}
+ let groups=[...map.entries()].map(([name,items])=>({name,items}));
+ draft=false;
+ try{
+  const p=JSON.parse(localStorage.getItem('ae-discover-categories/1'));
+  const sig=JSON.stringify(g.canales.map(c=>[c.nombre,c.pagina||null,c.embed||null,c.audio||null]));
+  if(p?.format==='aipodcast.categories/1'&&p.signature===sig&&Array.isArray(p.categories)&&p.categories.length>0&&p.categories.length<=48&&Array.isArray(p.membership)&&p.membership.length===rows.length){
+   const ids=new Map(), names=new Set();
+   for(const c of p.categories){if(!idOK(c?.id)||!clean(c.name)||ids.has(c.id)||names.has(c.name.trim().toLowerCase()))throw Error();const name=c.name.trim();names.add(name.toLowerCase());ids.set(c.id,{name,items:[]});}
+   for(const [i,id] of p.membership.entries()){if(!ids.has(id))throw Error();ids.get(id).items.push(rows[i]);}
+   groups=[...ids.values()];draft=true;
+  }
+ }catch{}
+ if(groups.length>cap(groups.length)){const overflow=groups.splice(47);groups.push({name:'More categories',items:overflow.flatMap(c=>c.items)});}
+ return groups.map((c,i)=>({...c,color:hex[i%hex.length]}));
+}
+function go(n){const u=new URL(tv);if(n)u.searchParams.set('ch',n);return u.href;}
+function renderList(){
+ const c=categories[selected], n=parsedChannel();
+ $('fieldCategory').textContent=c.name+' · '+c.items.length;
+ const tune=c.items.find(row=>row.n===n)||c.items[0], quick=$('quickTune');
+ quick.hidden=!tune;
+ if(tune){quick.href=go(tune.n);quick.textContent='Tune '+fmt(tune.n)+' ↗';quick.setAttribute('aria-label','Tune channel '+tune.n+': '+tune.name);}
+ if(n&&n<=guide.canales.length)$('back').textContent='CH '+fmt(n)+' ↗';
+ $('category').textContent=c.name;$('back').href=go(n&&n<=guide.canales.length?n:null);
+ $('totals').textContent=guide.canales.length+' CHANNELS / '+categories.length+' CLUSTERS';
+ $('status').textContent=c.items.length+' channel'+(c.items.length===1?'':'s')+' · '+(draft?'Local category draft':guideMode);
+ for(const [i,b] of [...$('categoryButtons').children].entries())b.setAttribute('aria-pressed',String(i===selected));
+ const ul=$('channels');ul.replaceChildren();
+ if(!c.items.length){const e=document.createElement('li');e.textContent='No channels yet';ul.append(e);}
+ for(const row of c.items){
+  const li=document.createElement('li'), num=document.createElement('span'), name=document.createElement('span'), a=document.createElement('a');
+  num.className='n';num.textContent=fmt(row.n);name.textContent=row.name;
+  a.href=go(row.n);a.textContent=homeEmbed?'Tune':'Tune ↗';if(homeEmbed)a.addEventListener('click',e=>{
+   if(e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+   e.preventDefault();
+   window.parent.postMessage({type:'ae-tv-tune/v1',channel:row.n},homeOrigin);
+  });a.className='play';a.setAttribute('aria-label','Tune channel '+row.n+': '+row.name);
+  if(row.n===n)a.setAttribute('aria-current','true');
+  li.append(num,name,a);ul.append(li);
+ }
+}
+function select(i,fly=false){if(!categories[i])return;didSelect=true;selected=i;renderList();draw();if(backend)backend.select(i,fly&&!reduce);}
+function init(g,source){
+ const prior=categories[selected]?.name;
+ guide=g;guideMode=source;const n=parsedChannel();
+ categories=getCats(g);
+ const i=categories.findIndex(c=>c.items.some(row=>row.n===n));
+ const kept=guideMode==='Published guide'&&didSelect?categories.findIndex(c=>c.name===prior):-1;
+ selected=kept>=0?kept:i<0?0:i;
+ const nav=$('categoryButtons');nav.replaceChildren();
+ for(const [j,c] of categories.entries()){const b=document.createElement('button');b.type='button';b.textContent=c.name;b.onclick=()=>select(j,true);nav.append(b);}
+ renderList();draw();
+}
+function paint(){
+ $('orbit').setAttribute('aria-pressed',String(auto));
+}
+let rng=1419;
+function rand(){rng=(Math.imul(rng,1664525)+1013904223)>>>0;return rng/4294967296;}
+const dust=Array.from({length:2200},()=>{const a=rand()*Math.PI*2,r=13+(rand()-.5)*8;return [Math.cos(a)*r,(rand()-.5)*5,Math.sin(a)*r,a,.2+rand()*.45];});
+function draw(){
+ if(!ctx||backend)return;
+ const W=canvas.clientWidth,H=canvas.clientHeight;if(!W||!H)return;
+ const ratio=Math.min(devicePixelRatio||1,2);
+ if(canvas.width!==Math.round(W*ratio)||canvas.height!==Math.round(H*ratio)){canvas.width=Math.round(W*ratio);canvas.height=Math.round(H*ratio);}
+ ctx.setTransform(ratio,0,0,ratio,0,0);ctx.clearRect(0,0,W,H);
+ const cp=Math.cos(angle),sp=Math.sin(angle),ct=Math.cos(tilt),st=Math.sin(tilt),z=37, focal=Math.min(W*.96,H*1.53);
+ const project=(x,y,z0)=>{const a=x*cp-z0*sp,b=z0*cp+x*sp, yy=y*ct-b*st, zz=b*ct+y*st, k=focal/(z-zz);return [W*.5+a*k,H*.55-yy*k,k];};
+ for(const [x,y,z,a,op] of dust){const [px,py,k]=project(x,y,z);ctx.globalAlpha=op;ctx.fillStyle=toHex(categories[Math.round(a/(Math.PI*2)*categories.length)%categories.length].color);const r=Math.max(.7,k*.13);ctx.fillRect(px,py,r,r);}
+ ctx.globalAlpha=1;
+ ctx.strokeStyle='#b4ce9560';ctx.beginPath();
+ for(let i=0;i<=90;i++){const a=i/90*Math.PI*2;const [x,y]=project(Math.cos(a)*13,0,Math.sin(a)*13);i?ctx.lineTo(x,y):ctx.moveTo(x,y);}ctx.stroke();
+ hit=categories.map((c,i)=>{const a=i/categories.length*Math.PI*2;const [x,y,k]=project(Math.cos(a)*13,0,Math.sin(a)*13);return {x,y,k,c,i};}).sort((a,b)=>a.k-b.k);
+ for(const {x,y,k,c,i} of hit){
+  const color=toHex(c.color), r=Math.min(12,Math.max(4,k*.9)),active=selected===i;
+  ctx.save();ctx.translate(x,y);ctx.strokeStyle=color;ctx.globalAlpha=active?.9:.5;
+  ctx.beginPath();ctx.ellipse(0,0,r*2.3,r*1.25,-.3,0,Math.PI*2);ctx.stroke();
+  ctx.rotate(Math.PI/4);ctx.fillStyle=color;ctx.globalAlpha=1;ctx.fillRect(-r*.54,-r*.54,r*1.08,r*1.08);ctx.restore();
+  ctx.fillStyle=active?'#f0bf76':'#d4e5ce';ctx.font=(active?'700 ':'500 ')+'10px ui-monospace,monospace';ctx.textAlign='center';
+  const label=[...c.name].slice(0,W<400?15:24).join('');ctx.fillText(label,x,y-r*1.6-6);
+ }
+}
+function step(t){if(auto&&!backend&&!drag&&t-last>48){angle+=.012;draw();last=t;}requestAnimationFrame(step);}
+canvas.addEventListener('pointerdown',e=>{drag={a:e.clientX,b:e.clientY,x:e.clientX,y:e.clientY,m:false};});
+canvas.addEventListener('pointermove',e=>{if(!drag)return;if(Math.hypot(e.clientX-drag.a,e.clientY-drag.b)>8)drag.m=true;if(!drag.m)return;angle+=(e.clientX-drag.x)*.009;tilt=Math.min(.78,Math.max(.12,tilt+(e.clientY-drag.y)*.003));drag.x=e.clientX;drag.y=e.clientY;draw();});
+canvas.addEventListener('pointercancel',()=>{drag=null;});canvas.addEventListener('pointerleave',()=>{drag=null;});
+canvas.addEventListener('pointerup',e=>{if(drag&&!drag.m){const bb=canvas.getBoundingClientRect(),x=e.clientX-bb.left,y=e.clientY-bb.top;const mark=hit.slice().sort((a,b)=>Math.hypot(x-a.x,y-a.y)-Math.hypot(x-b.x,y-b.y))[0];if(mark&&Math.hypot(x-mark.x,y-mark.y)<24)select(mark.i);}drag=null;});
+canvas.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();angle+=e.key==='ArrowLeft'?-.15:.15;draw();}});
+$('next').onclick=()=>select((selected+1)%categories.length,false);
+$('reset').onclick=()=>{angle=-.46;tilt=.36;if(backend)backend.reset();draw();};
+$('orbit').onclick=()=>{auto=!auto;if(backend)backend.orbit(auto);paint();};
+$('allChannels').addEventListener('click',()=>requestAnimationFrame(()=>$('guidePanel').focus({preventScroll:true})));
+new ResizeObserver(draw).observe(canvas);
+init(defaultGuide,'Bundled guide');paint();requestAnimationFrame(step);
+if(offline)$('category').parentElement.nextElementSibling.href=new URL('category-manager.html?view=plaeyr',publicHost);
+function good(g){return g&&Array.isArray(g.canales)&&g.canales.length>0&&g.canales.length<=400&&g.canales.every(c=>c&&typeof c.nombre==='string'&&(typeof c.embed==='string'&&c.embed||typeof c.audio==='string'&&c.audio));}
+async function start(){
+ if(!offline){
+  try{const r=await fetch('./canales.json',{cache:'no-cache',signal:AbortSignal.timeout(4500)});const g=await r.json();
+   if(r.ok&&good(g))init(g,'Published guide');
+  }catch{}
+ }
+ if(offline||params.get('render')==='portable')return;
+ try{
+  const probe=document.createElement('canvas');
+  const webgl=!!probe.getContext('webgl2');
+  if(!navigator.gpu&&!webgl)return;
+  const startGPU=await import('./tv-field-gpu.mjs');
+  const stage=$('stage');stage.hidden=false;
+  stage.style.visibility='hidden';
+  const engine=await startGPU.createField(stage,categories,{selected,auto,reduced:reduce,onPick:i=>select(i)});
+  backend=engine;backend.select(selected,false);backend.orbit(auto);
+  stage.style.visibility='visible';canvas.hidden=true;$('mode').textContent=engine.label;
+ }catch{const stage=$('stage');stage.replaceChildren();stage.hidden=true;}
+}
+start();
+})();
+</script></body></html>

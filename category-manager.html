@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b110e">
+<title>aiPODCAST.me · Discover / Channels</title>
+<style>
+:root{color-scheme:dark;--bg:#0b110e;--panel:#111c16;--line:#2b4335;--fg:#e3ecdf;--dim:#a0b5a6;--p:#bcdfa0;--gold:#efbe74;font:15px/1.42 system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg)}main{width:min(920px,100%);margin:auto;padding:0 12px 34px}a{color:var(--p)}button,input,select{font:inherit}button,select,input{min-height:40px;border:1px solid var(--line);border-radius:7px;background:#122018;color:var(--fg);padding:5px 10px}button,[role=button]{cursor:pointer}button:hover,select:hover{border-color:var(--p)}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,[role=button]:focus-visible{outline:2px solid var(--gold);outline-offset:2px}button:disabled{opacity:.45;cursor:default}button[aria-pressed=true]{background:var(--p);color:#132017;border-color:var(--p)}
+[hidden]{display:none!important}h1,h2,p{margin:0}h1{font-size:clamp(23px,6vw,39px);letter-spacing:-.047em}h2{font-size:18px}.top,.k,.pill,#status{font:600 11px/1.45 ui-monospace,monospace;letter-spacing:.065em}.top{display:flex;align-items:center;gap:10px;justify-content:space-between;min-height:32px;border-bottom:1px solid var(--line);white-space:nowrap}.top a{color:var(--p);text-decoration:none}.top span{overflow:hidden;text-overflow:ellipsis;color:var(--dim)}.top .mode{color:var(--gold)}.k{color:var(--gold)}
+.head{display:flex;align-items:end;justify-content:space-between;gap:8px;padding:14px 0 9px}.head>div{min-width:0}.head a{white-space:nowrap;font-size:12px}.field{border:1px solid var(--line);border-radius:12px;background:radial-gradient(ellipse at 50% 45%,#1d3124,#0c1510 67%);overflow:hidden;position:relative}.field svg{height:clamp(190px,32svh,300px);width:100%;display:block;touch-action:pan-y}.field svg:active{cursor:grabbing}.hint{position:absolute;bottom:7px;left:9px;color:var(--dim);font:11px ui-monospace,monospace;pointer-events:none}.orbit{stroke:#385a45;fill:none;stroke-width:1}.core{fill:#a6d18c;opacity:.26}.node text{pointer-events:none;font:700 12px ui-monospace,monospace;fill:#d4e5cd}.node .halo{fill:none;opacity:.4}.node .dot{stroke:#0b1710;stroke-width:2}.node[aria-pressed=true] .halo{opacity:1;stroke-width:2}.node[aria-pressed=true] text{fill:var(--gold)}
+.cats{display:flex;gap:5px;flex-wrap:wrap;padding:8px 0}.cats button{min-height:35px;padding:4px 7px;font-size:12px}.pane{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:10px}.bar{display:flex;align-items:center;justify-content:space-between;gap:7px;flex-wrap:wrap}.bar strong{color:var(--p)}#find{width:min(100%,220px)}.empty{color:var(--dim);padding:12px 0}ul{padding:0;list-style:none;margin:5px 0}.row{border-top:1px solid var(--line);min-height:50px;display:grid;grid-template-columns:34px minmax(0,1fr) auto;align-items:center;gap:7px;padding:6px 0}.num{color:var(--gold);font:700 12px ui-monospace,monospace}.name{min-width:0;overflow-wrap:anywhere}.row a{white-space:nowrap;text-underline-offset:3px;font-size:13px;padding:10px 0}.row select{max-width:130px;min-height:36px;font-size:12px}.row .actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:6px}.manage{padding:9px 0;border-bottom:1px solid var(--line);margin-bottom:6px}.manage p{color:var(--dim);font-size:12px;margin-bottom:8px}form,.tools{display:flex;gap:5px;flex-wrap:wrap;margin:4px 0}form input{width:min(180px,100%)}.tools button,form button{font-size:12px}.tools #reset{margin-left:auto}#status{color:var(--dim);padding-top:6px}.warning{color:var(--gold)!important}.sub{font-size:12px;color:var(--dim)}
+@media(max-width:370px){main{padding-inline:8px}.head a{font-size:11px}.node text{font-size:10px}.row .actions{max-width:112px}}
+</style>
+</head>
+<body><main>
+<div class="top"><a href="https://myaelmendez.github.io/aipodcast_me/discover.html" target="_blank" rel="noopener">aiPODCAST.me</a><span>DISCOVER / CHANNEL DIRECTORY</span><span class="mode" id="mode">PLÆYR</span></div>
+<div class="head"><div><p class="k">STATION FACTORY / 01</p><h1>Discover channels</h1></div><a href="https://myaelmendez.github.io/aipodcast_me/discover.html" target="_blank" rel="noopener">Original field ↗</a></div>
+<div class="field"><svg id="field" viewBox="0 0 540 246" role="group" aria-label="Channel category constellation"></svg><p class="hint">Drag to orbit · tap a cluster</p></div>
+<nav id="cats" class="cats" aria-label="Channel categories"></nav>
+<section class="pane" aria-labelledby="current">
+<div class="bar"><div><h2 id="current"></h2><p class="sub" id="count"></p></div><button id="edit" type="button" aria-expanded="false" aria-controls="manager">Manage categories</button></div>
+<div class="manage" id="manager" hidden>
+<p>Changes stay on this device until you export and publish your own guide. Channel numbers and playback links stay fixed.</p>
+<form id="form"><input id="categoryName" aria-label="Category name" maxlength="36" required placeholder="Category name"><button type="submit" id="saveName">Add category</button><button type="button" id="rename">Rename selected</button></form>
+<div class="tools"><button type="button" id="earlier">← Move category</button><button type="button" id="later">Move category →</button><button type="button" id="remove">Remove empty category</button></div>
+<div class="tools"><button type="button" id="exportProfile">Export category profile</button><button type="button" id="importProfile">Import profile</button><button type="button" id="exportGuide">Export canales.json</button><button type="button" id="reset">Reset draft</button><input hidden id="file" type="file" accept="application/json,.json"></div>
+<p id="status" role="status"></p>
+</div>
+<input type="search" placeholder="Search channels by name or number" aria-label="Search channels" id="find">
+<ul id="channels"></ul>
+</section></main>
+<script id="seed" type="application/json">{"_molt":"æ TV · el caparazón. Haz 🦀 molt de este Space y edita solo este archivo: tu lineup sale al aire. Cada canal: grupo, emoji, nombre, que, pagina y uno de embed (una página o video en iframe) o audio (stream mp3/aac). El primero abre por defecto; ?ch=N sintoniza otro.","canales":[{"grupo":"PORTADA","emoji":"🦞","nombre":"Why the lobster emojis?","que":"CLI🏪LLC · la portada, en autoplay sin sonido","embed":"https://www.youtube.com/embed/en6Ls_7XCzU?playsinline=1&autoplay=1&mute=1","pagina":"https://youtu.be/en6Ls_7XCzU"},{"grupo":"CINE","emoji":"📺","nombre":"PLÆYR · Enquiridión","que":"Teología.ai · cuatro películas 9:16 selladas","embed":"https://teologia-plaeyr.static.hf.space/index.html","pagina":"https://huggingface.co/spaces/Teologia/plaeyr"},{"grupo":"CINE","emoji":"🎬","nombre":"PLÆYR","que":"Rust × WASM dibuja cada píxel","embed":"https://commandprompt-plaeyr.static.hf.space/index.html","pagina":"https://huggingface.co/spaces/CommandPrompt/plaeyr"},{"grupo":"CINE","emoji":"🏙️","nombre":"æCiudad · Seúl","que":"Ciudades por receta en Rust/WASM","embed":"https://commandprompt-plaeyr.static.hf.space/files/city.html","pagina":"https://huggingface.co/spaces/CommandPrompt/plaeyr"},{"grupo":"CINE","emoji":"🧠","nombre":"æArc · el vado","que":"Agentes con autoridad æ0–æ3 y recibos","embed":"https://commandprompt-plaeyr.static.hf.space/files/arc.html","pagina":"https://huggingface.co/spaces/CommandPrompt/plaeyr"},{"grupo":"CINE","emoji":"📜","nombre":"ScrollGenius 3000","que":"Teleprompter para la voz de los films 9:16","embed":"https://commandprompt-scrollgenius-3000-pro-max-deluxe.static.hf.space/index.html","pagina":"https://huggingface.co/spaces/CommandPrompt/scrollgenius-3000-pro-max-deluxe"},{"grupo":"RADIO","emoji":"📻","nombre":"MPR News","que":"Minnesota Public Radio · KNOW 91.1","audio":"https://nis.stream.publicradio.org/nis.mp3","pagina":"https://www.mprnews.org/listen"},{"grupo":"RADIO","emoji":"🎸","nombre":"The Current","que":"Minnesota Public Radio · KCMP 89.3","audio":"https://current.stream.publicradio.org/current.aac","pagina":"https://www.thecurrent.org/"},{"grupo":"RADIO","emoji":"🎻","nombre":"YourClassical MPR","que":"Minnesota Public Radio · clásica","audio":"https://cms.stream.publicradio.org/cms.mp3","pagina":"https://www.yourclassical.org/"},{"grupo":"RADIO","emoji":"📻","nombre":"NPR · Texas Public Radio","que":"KSTX · radio en vivo","audio":"https://playerservices.streamtheworld.com/api/livestream-redirect/KSTXFM.mp3","pagina":"https://www.tpr.org/tpr-app"},{"grupo":"PÆGR","emoji":"📟","nombre":"PÆGR Holomesh","que":"Pager 4D OpenSourceWare, sin GPU","embed":"https://commandprompt-paegr-holomesh.static.hf.space/index.html","pagina":"https://huggingface.co/spaces/CommandPrompt/paegr-holomesh"},{"grupo":"PÆGR","emoji":"📟","nombre":"PÆGR Sideways","que":"Gira un teléfono viejo y ponlo a trabajar","embed":"https://commandprompt-paegr-sideways.static.hf.space/index.html","pagina":"https://huggingface.co/spaces/CommandPrompt/paegr-sideways"},{"grupo":"SÍMBOLOS","emoji":"😊","nombre":"æ.store","que":"Rosetta Unicode del registro de emoji Æ","embed":"https://commandprompt-ae-emoji-store.static.hf.space/index.html","pagina":"https://huggingface.co/spaces/CommandPrompt/ae-emoji-store"},{"grupo":"SÍMBOLOS","emoji":"🗣️","nombre":"Neuromitosis · Voz","que":"La voz para Unicode","embed":"https://commandprompt-neuromitosis-voice.static.hf.space/index.html","pagina":"https://huggingface.co/spaces/CommandPrompt/neuromitosis-voice"},{"grupo":"SÍMBOLOS","emoji":"🏛️","nombre":"Algebræ","que":"El Álgebra de Yael · siete estructuras","embed":"https://commandprompt-algebrae.static.hf.space/index.html","pagina":"https://huggingface.co/spaces/CommandPrompt/algebrae"},{"grupo":"ESTÁNDARES","emoji":"📦","nombre":"llm.store","que":"Agentes .llm llm/1 firmados con OMS","embed":"https://commandprompt-llm-store.static.hf.space/index.html","pagina":"https://huggingface.co/spaces/CommandPrompt/llm.store"},{"grupo":"ESTÁNDARES","emoji":"🧿","nombre":"æ ontology","que":"El hub æ://: mundos, principios, relaciones","embed":"https://commandprompt-ae-ontology.static.hf.space/index.html","pagina":"https://huggingface.co/spaces/CommandPrompt/ae-ontology"},{"grupo":"ESTÁNDARES","emoji":"📐","nombre":"Design Viewport","que":"La pantalla manda: el recetario Diva","embed":"https://teologia-design-viewport.static.hf.space/index.html","pagina":"https://huggingface.co/spaces/Teologia/design-viewport"},{"grupo":"CASA","emoji":"🧿","nombre":"NEUROMITOSIS","que":"La puerta de entrada pública a æ Home","embed":"https://commandprompt-neuromitosis-com.static.hf.space/index.html","pagina":"https://huggingface.co/spaces/CommandPrompt/NEUROMITOSIS.com"},{"grupo":"CASA","emoji":"🧩","nombre":"æ Advent","que":"12 días · 24 estrellas · acertijos de computación","embed":"https://lutheraninstitute.github.io/ae-advent/","pagina":"https://lutheraninstitute.github.io/ae-advent/"},{"grupo":"CASA","emoji":"🛸","nombre":"æ Studio","que":"El estudio de Yæl Méndez · the æ boy","embed":"https://myaelmendez.github.io/","pagina":"https://myaelmendez.github.io/"},{"grupo":"CASA","emoji":"⚙️","nombre":"Agentic Environments","que":"Haz tuyo tu entorno · cabina de skills æ","embed":"https://myaelmendez.github.io/ae/","pagina":"https://myaelmendez.github.io/ae/"},{"grupo":"CINE","emoji":"🎬","nombre":"Film Reel 001 · Abre el taller","que":"#OSW · 90 s · Neuromitosis · filmreel.llm","embed":"https://commandprompt-ae.static.hf.space/filmreel.html","pagina":"https://commandprompt-ae.static.hf.space/filmreel.html"},{"grupo":"CINE","emoji":"🌊","nombre":"FRONTIER 001 · La fábrica que aprende","que":"38 segundos · voz wæsm · oleaje desde 0:00 · #OSW","embed":"https://commandprompt-frontier-001.static.hf.space/index.html","pagina":"https://commandprompt-frontier-001.static.hf.space/index.html"},{"grupo":"CINE","emoji":"📟","nombre":"VÆWPORT 002 · La cabina que se duplica","que":"32 segundos · voz wæsm · #OSW","embed":"https://commandprompt-vaewport-002.static.hf.space/index.html","pagina":"https://commandprompt-vaewport-002.static.hf.space/index.html"},{"grupo":"PÆGR","emoji":"🔬","nombre":"æ://space · Atlas 4D","que":"PLÆYR · atlas interactivo Rust/WASM · 102 direcciones","embed":"https://myaelmendez.github.io/plaeyr-atlas/","pagina":"https://myaelmendez.github.io/plaeyr-atlas/"},{"grupo":"PÆGR","emoji":"🪽","nombre":"Teknium 2026 · Hermes Agent","que":"Caso de estudio independiente · Atlas 4D · 64 lanzamientos y sus fuentes","embed":"https://commandprompt-ae.static.hf.space/teknium-2026.html","pagina":"https://commandprompt-ae.static.hf.space/teknium-2026.html"}]}</script>
+<script>
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id), qs=new URLSearchParams(location.search), view=qs.get('view')==='vaewport'?'VÆWPORT':'PLÆYR';
+$('mode').textContent=view;
+const DEFAULT=JSON.parse($('seed').textContent), FORMAT='aipodcast.categories/1', KEY='ae-discover-categories/1';
+const TV='https://commandprompt-ae.static.hf.space/tv.html';
+let src=DEFAULT, tv=TV, originNote='Bundled guide', rows=[], signature='', base, model, selected='*', editing=false, rotation=0;
+const svg=$('field'), NS='http://www.w3.org/2000/svg';
+const palette=['#a8da8e','#ebbe73','#7fc7bb','#76bada','#d8a7c1','#ceb68d','#b3acd4','#a3c883'];
+const attr=(e,o)=>{for(const [k,v] of Object.entries(o))e.setAttribute(k,v);return e;};
+const node=(n,props,parent=svg)=>{const e=attr(document.createElementNS(NS,n),props);parent.append(e);return e;};
+function label(msg,bad=false){$('status').textContent=msg;$('status').classList.toggle('warning',bad);}
+const allowedId=id=>typeof id==='string'&&/^c[0-9a-z]{1,26}$/.test(id);
+const cleanName=n=>typeof n==='string'&&n.trim().length>0&&n.trim().length<=36&&!/[\u0000-\u001f\u007f\u202a-\u202e\u2066-\u2069]/.test(n);
+const cleanGuide=g=>g&&Array.isArray(g.canales)&&g.canales.length>0&&g.canales.length<=400&&g.canales.every(c=>c&&typeof c.nombre==='string'&&(typeof c.embed==='string'&&c.embed||typeof c.audio==='string'&&c.audio));
+const fmt=n=>String(n).padStart(2,'0');
+const lineupSignature=g=>JSON.stringify(g.canales.map(c=>[c.nombre,c.pagina||null,c.embed||null,c.audio||null]));
+function init(g){
+ src=g;
+ rows=g.canales.map((c,i)=>({c,n:i+1}));
+ signature=lineupSignature(g);
+ const categories=[], names=new Map(), membership=[];
+ if(Array.isArray(g._aeCategoryOrder))for(const v of g._aeCategoryOrder.slice(0,48)){if(cleanName(v)&&!names.has(v.trim())){const name=v.trim(),id='c'+categories.length.toString(36);names.set(name,id);categories.push({id,name});}}
+ for(const {c} of rows){
+  const name=cleanName(c.grupo)?c.grupo.trim():'Uncategorized';
+  if(!names.has(name)){const id='c'+categories.length.toString(36);names.set(name,id);categories.push({id,name});}
+  membership.push(names.get(name));
+ }
+ base={format:FORMAT,signature,categories,membership};
+ try{model=validate(JSON.parse(localStorage.getItem(KEY)));}catch{model=clone(base);}
+ if(!model.categories.some(c=>c.id===selected))selected='*';
+ render();
+}
+function clone(x){return JSON.parse(JSON.stringify(x));}
+function validate(x){
+ if(x?.format!==FORMAT||x.signature!==signature||!Array.isArray(x.categories)||x.categories.length<1||x.categories.length>48||!Array.isArray(x.membership)||x.membership.length!==rows.length)throw Error();
+ const ids=new Set(),labels=new Set();
+ const categories=x.categories.map(c=>{if(!allowedId(c?.id)||!cleanName(c.name)||ids.has(c.id)||labels.has(c.name.trim().toLowerCase()))throw Error();ids.add(c.id);labels.add(c.name.trim().toLowerCase());return {id:c.id,name:c.name.trim()};});
+ if(!x.membership.every(id=>ids.has(id)))throw Error();
+ return {format:FORMAT,signature,categories,membership:[...x.membership]};
+}
+function save(msg){
+ try{localStorage.setItem(KEY,JSON.stringify(model));label(msg+' Saved on this device.');}
+ catch{label(msg+' Browser storage is unavailable; export to keep it.',true);}
+ render();
+}
+function trimTitle(s,max){return [...s].length>max?[...s].slice(0,max-1).join('')+'…':s;}
+function field(){
+ svg.replaceChildren();
+ for(const [rx,ry] of [[230,95],[188,71],[126,52]])node('ellipse',{cx:270,cy:116,rx,ry,class:'orbit'});
+ node('ellipse',{cx:270,cy:116,rx:230,ry:46,class:'orbit',transform:'rotate(-20 270 116)'});
+ node('circle',{cx:270,cy:116,r:19,class:'core'});
+ const mark=node('text',{x:270,y:121,'text-anchor':'middle',fill:'#e1ebd7','font-size':18});mark.textContent='æ';
+ const cats=model.categories;
+ const pts=cats.map((c,i)=>{const a=i*2*Math.PI/cats.length+rotation-.54;const x=270+202*Math.cos(a),y=116+87*Math.sin(a);return {c,i,x,y};}).sort((a,b)=>a.y-b.y);
+ for(const {c,i,x,y} of pts){
+  const count=model.membership.filter(v=>v===c.id).length,color=palette[i%palette.length],r=Math.min(12,6+count*.58),active=selected===c.id;
+  node('line',{x1:270,y1:116,x2:x,y2:y,stroke:color,'stroke-opacity':active?.7:.25});
+  const g=node('g',{class:'node',tabindex:0,role:'button','aria-label':c.name+', '+count+' channels','aria-pressed':String(active),'data-id':c.id});
+  node('circle',{cx:x,cy:y,r:Math.max(18,r+5),fill:'transparent'},g);
+  node('circle',{cx:x,cy:y,r:r+5,stroke:color,class:'halo'},g);
+  node('circle',{cx:x,cy:y,r,fill:color,class:'dot'},g);
+  const t=node('text',{x,y:y+(y<116?-15:23),'text-anchor':'middle'},g);t.textContent=trimTitle(c.name,14);
+  g.onclick=()=>{if(!moved)choose(c.id,'field');};g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();choose(c.id,'field');}};
+ }
+}
+let startX=null,lastX=0,moved=false;
+svg.addEventListener('pointerdown',e=>{startX=lastX=e.clientX;moved=false;});
+svg.addEventListener('pointermove',e=>{if(startX===null)return;if(Math.abs(e.clientX-startX)>7&&!moved){moved=true;try{svg.setPointerCapture(e.pointerId);}catch{}}if(moved){rotation+=(e.clientX-lastX)*.013;field();}lastX=e.clientX;});
+const stop=()=>{startX=null;setTimeout(()=>{moved=false;},30);};svg.addEventListener('pointerup',stop);svg.addEventListener('pointercancel',stop);
+function choose(id,source){
+ selected=id;$('find').value='';render();
+ const root=source==='field'?svg:$('cats');root.querySelector('[data-id="'+id+'"]')?.focus({preventScroll:true});
+}
+function button(name,root,fn){const el=document.createElement('button');el.type='button';el.textContent=name;el.onclick=fn;root.append(el);return el;}
+const selection=()=>model.categories.find(x=>x.id===selected);
+function render(){
+ const cats=$('cats');cats.replaceChildren();
+ for(const {id,name} of [{id:'*',name:'All channels'},...model.categories]){
+  const b=button(name,cats,()=>choose(id,'cats'));b.dataset.id=id;b.setAttribute('aria-pressed',String(id===selected));
+ }
+ const cat=selection();$('current').textContent=cat?.name||'All channels';
+ $('remove').disabled=!cat||model.membership.includes(selected)||model.categories.length===1;
+ $('rename').disabled=!cat;
+ const i=model.categories.indexOf(cat);$('earlier').disabled=i<=0;$('later').disabled=i<0||i===model.categories.length-1;
+ field();list();
+}
+function list(){
+ const root=$('channels');root.replaceChildren();
+ const q=$('find').value.trim().toLowerCase(), matching=rows.filter(({c,n})=>(selected==='*'||model.membership[n-1]===selected)&&(!q||[c.nombre,String(n),fmt(n),'ch '+fmt(n)].some(s=>s.toLowerCase().includes(q))));
+ $('count').textContent=matching.length+' of '+rows.length+' channels · '+originNote;
+ if(!matching.length){const empty=document.createElement('li');empty.className='empty';empty.textContent='No channels in this view.';root.append(empty);}
+ for(const {c,n} of matching){
+  const li=document.createElement('li');li.className='row';root.append(li);
+  const number=document.createElement('span');number.className='num';number.textContent=fmt(n);li.append(number);
+  const name=document.createElement('span');name.className='name';name.textContent=c.nombre;li.append(name);
+  const actions=document.createElement('span');actions.className='actions';li.append(actions);
+  const a=document.createElement('a');const u=new URL(tv);u.searchParams.set('ch',n);a.href=u.href;a.target='_blank';a.rel='noopener';a.textContent='Tune ↗';a.setAttribute('aria-label','Tune channel '+n+': '+c.nombre);actions.append(a);
+  if(editing){
+   const s=document.createElement('select');s.setAttribute('aria-label','Category for '+c.nombre);
+   for(const x of model.categories)s.append(new Option(x.name,x.id,false,x.id===model.membership[n-1]));
+   s.onchange=()=>{model.membership[n-1]=s.value;save('Channel '+fmt(n)+' moved.');$('find').focus({preventScroll:true});};actions.append(s);
+  }
+ }
+}
+$('find').addEventListener('input',list);
+$('edit').onclick=()=>{editing=!editing;$('manager').hidden=!editing;$('edit').setAttribute('aria-expanded',String(editing));$('edit').textContent=editing?'Done':'Manage categories';list();if(editing)label('Draft mode.');};
+function nameInput(){const n=$('categoryName').value.trim();if(!cleanName(n)||model.categories.some(c=>c.name.toLowerCase()===n.toLowerCase())){label('Enter a new category name (up to 36 characters).',true);return '';}return n;}
+$('form').onsubmit=e=>{e.preventDefault();const n=nameInput();if(!n)return;if(model.categories.length>=48){label('Category limit reached.',true);return;}const id='c'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);model.categories.push({id,name:n});selected=id;$('categoryName').value='';save('Category added.');};
+$('rename').onclick=()=>{const cat=selection(),n=nameInput();if(!cat||!n)return;cat.name=n;$('categoryName').value='';save('Category renamed.');};
+function move(delta){const i=model.categories.indexOf(selection());if(i<0||!model.categories[i+delta])return;[model.categories[i],model.categories[i+delta]]=[model.categories[i+delta],model.categories[i]];save('Category reordered.');}
+$('earlier').onclick=()=>move(-1);$('later').onclick=()=>move(1);
+$('remove').onclick=()=>{if(!selection()||model.categories.length===1||model.membership.includes(selected))return;model.categories=model.categories.filter(c=>c.id!==selected);selected='*';save('Empty category removed.');};
+function download(data,name){const blob=new Blob([JSON.stringify(data,null,2)+'\n'],{type:'application/json'}),u=URL.createObjectURL(blob);const a=document.createElement('a');a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);}
+$('exportProfile').onclick=()=>{download(model,'aiPODCAST-categories.json');label('Category profile exported. No public changes.');};
+$('exportGuide').onclick=()=>{const names=new Map(model.categories.map(c=>[c.id,c.name]));download({...src,_aeCategoryOrder:model.categories.map(c=>c.name),canales:rows.map(({c,n})=>({...c,grupo:names.get(model.membership[n-1])}))},'canales.json');label('Guide exported with original channel numbering. No public changes.');};
+$('importProfile').onclick=()=>$('file').click();
+$('file').onchange=async()=>{const f=$('file').files[0];if(!f)return;try{if(f.size>400000)throw Error();const m=validate(JSON.parse(await f.text()));model=m;selected='*';save('Profile imported.');}catch{label('This is not a valid profile for this lineup. Draft unchanged.',true);}finally{$('file').value='';}};
+$('reset').onclick=()=>{if(!confirm('Reset your local category draft? The public guide is unchanged.'))return;model=clone(base);selected='*';save('Draft reset.');};
+init(DEFAULT);
+if(location.protocol==='https:'||location.protocol==='http:'){
+ const candidate=new URL('canales.json',location.href);
+ fetch(candidate,{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error();return r.json();}).then(g=>{if(!cleanGuide(g))return;
+ if(lineupSignature(g)===signature){tv=new URL('tv.html',location.href).href;originNote='Published guide';if(!editing&&JSON.stringify(g)!==JSON.stringify(src)){init(g);}else{src=g;list();}return;}
+ if(editing){label('The live lineup changed. Export your draft before refreshing.',true);return;}
+ tv=new URL('tv.html',location.href).href;originNote='Published guide';init(g);}).catch(()=>{});
+}
+})();
+</script></body></html>
