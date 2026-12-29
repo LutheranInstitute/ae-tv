@@ -1,0 +1,644 @@
+{
+ "generated_utc": "2026-12-29T20:01:20Z",
+ "base": "https://tv.xn--l-3fa.app/",
+ "channels": [
+  {
+   "ch": 1,
+   "field": "embed",
+   "url": "https://www.youtube.com/embed/en6Ls_7XCzU?playsinline=1&autoplay=1&mute=1",
+   "http": 200,
+   "ok": true,
+   "method": "HEAD",
+   "last_checked": "2026-12-29T20:01:20Z"
+  },
+  {
+   "ch": 1,
+   "field": "pagina",
+   "url": "https://youtu.be/en6Ls_7XCzU",
+   "http": 429,
+   "ok": null,
+   "method": "GET",
+   "last_checked": "2026-12-29T20:01:20Z"
+  },
+  {
+   "ch": 2,
+   "field": "embed",
+   "url": "https://teologia-plaeyr.static.hf.space/index.html",
+   "http": 200,
+   "ok": true,
+   "method": "HEAD",
+   "last_checked": "2026-12-29T20:01:20Z"
+  },
+  {
+   "ch": 2,
+   "field": "pagina",
+   "url": "https://huggingface.co/spaces/Teologia/plaeyr",
+   "http": 200,
+   "ok": true,
+   "method": "HEAD",
+   "last_checked": "2026-12-29T20:01:20Z"
+  },
+  {
+   "ch": 3,
+   "field": "embed",
+   "url": "https://commandprompt-plaeyr.static.hf.space/index.html",
+   "http": 200,
+   "ok": true,
+   "method": "HEAD",
+   "last_checked": "2026-12-29T20:01:20Z"
+  },
+  {
+   "ch": 3,
+   "field": "pagina",
+   "url": "https://huggingface.co/spaces/CommandPrompt/plaeyr",
+   "http": 200,
+   "ok": true,
+   "method": "HEAD",
+   "last_checked": "2026-12-29T20:01:20Z"
+  },
+  {
+   "ch": 4,
+   "field": "embed",
+   "url": "https://commandprompt-plaeyr.static.hf.space/files/city.html",
+   "http": 200,
+   "ok": true,
+   "method": "HEAD",
+   "last_checked": "2026-12-29T20:01:20Z"
+  },
+  {
+   "ch": 4,
+   "field": "pagina",
+   "url": "https://huggingface.co/spaces/CommandPrompt/plaeyr",
+   "http": 200,
+   "ok": true,
+   "method": "HEAD",
+   "last_checked": "2026-12-29T20:01:20Z"
+  },
+  {
+   "ch": 5,
+   "field": "embed",
+   "url": "https://commandprompt-plaeyr.static.hf.space/files/arc.html",
+   "http": 200,
+   "ok": true,
+   "method": "HEAD",
+   "last_checked": "2026-12-29T20:01:20Z"
+  },
+  {
+   "ch": 5,
+   "field": "pagina",
+   "url": "https://huggingface.co/spaces/CommandPrompt/plaeyr",
+   "http": 200,
+   "ok": true,
+   "method": "HEAD",
+   "last_checked": "2026-12-29T20:01:20Z"
+  },
+  {
+   "ch": 6,
+   "field": "embed",
+   "url": "https://commandprompt-scrollgenius-3000-pro-max-deluxe.static.hf.space/index.html",
+   "http": 200,
+   "ok": true,
+   "method": "HEAD",
+   "last_checked": "2026-12-29T20:01:20Z"
+  },
+  {
+   "ch": 6,
+   "field": "pagina",
+   "url": "https://huggingface.co/spaces/CommandPrompt/scrollgenius-3000-pro-max-deluxe",
+   "http": 200,
+   "ok": true,
+   "method": "HEAD",
+   "last_checked": "2026-12-29T20:01:20Z"
+  },
+  {
+   "ch": 7,
+   "field": "pagina",
+   "url": "https://www.mprnews.org/listen",
+   "http": 200,
+   "ok": true,
+   "method": "HEAD",
+   "last_checked": "2026-12-29T20:01:20Z"
+  },
+  {
+   "ch": 7,
+   "field": "audio",
+   "url": "https://nis.stream.publicradio.org/nis.mp3",
+   "http": 200,
+   "ok": true,
+   "method": "HEAD",
+   "last_checked": "2026-12-29T20:01:20Z"
+  },
+  {
+   "ch": 8,
+   "field": "pagina",
+   "url": "https://www.thecurrent.org/",
+   "http": 200,
+   "ok": true,
+   "method": "HEAD",
+   "last_checked": "2026-12-29T20:01:20Z"
+  },
+  {
+   "ch": 8,
+   "field": "audio",
+   "url": "https://current.stream.publicradio.org/current.aac",
+   "http": 200,
+   "ok": true,
+   "method": "HEAD",
+   "last_checked": "2026-12-29T20:01:20Z"
+  },
+  {
+   "ch": 9,
+   "field": "pagina",
+   "url": "https://www.yourclassical.org/",
+   "http": 200,
+   "ok": true,
+   "method": "HEAD",
+   "last_checked": "2026-12-29T20:01:20Z"
+  },
+  {
+   "ch": 9,
+   "field": "audio",
+   "url": "https://cms.stream.publicradio.org/cms.mp3",
+   "http": 200,
+   "ok": true,
+   "method": "HEAD",
+   "last_checked": "2026-12-29T20:01:20Z"
+  },
+  {
+   "ch": 10,
+   "field": "pagina",
+   "url": "https://www.tpr.org/tpr-app",
+   "http": 200,
+   "ok": true,
+   "method": "HEAD",
+   "last_checked": "2026-12-29T20:01:20Z"
+  },
+  {
+   "ch": 10,
+   "field": "audio",
+   "url": "https://playerservices.streamtheworld.com/api/livestream-redirect/KSTXFM.mp3",
+   "http": 200,
+   "ok": true,
+   "method": "HEAD",
+   "last_checked": "2026-12-29T20:01:20Z"
+  },
+  {
+   "ch": 11,
+   "field": "embed",
+   "url": "https://commandprompt-paegr-holomesh.static.hf.space/index.html",
+   "http": 200,
+   "ok": true,
+   "method": "HEAD",
+   "last_checked": "2026-12-29T20:01:20Z"
+  },
+  {
+   "ch": 11,
+   "field": "pagina",
+   "url": "https://huggingface.co/spaces/CommandPrompt/paegr-holomesh",
+   "http": 200,
+   "ok": true,
+   "method": "HEAD",
+   "last_checked": "2026-12-29T20:01:20Z"
+  },
+  {
+   "ch": 12,
+   "field": "embed",
+   "url": "https://commandprompt-paegr-sideways.static.hf.space/index.html",
+   "http": 200,
+   "ok": true,
+   "method": "HEAD",
+   "last_checked": "2026-12-29T20:01:20Z"
+  },
+  {
+   "ch": 12,
+   "field": "pagina",
+   "url": "https://huggingface.co/spaces/CommandPrompt/paegr-sideways",
+   "http": 200,
+   "ok": true,
+   "method": "HEAD",
+   "last_checked": "2026-12-29T20:01:20Z"
+  },
+  {
+   "ch": 13,
+   "field": "embed",
+   "url": "https://commandprompt-ae-emoji-store.static.hf.space/index.html",
+   "http": 200,
+   "ok": true,
+   "method": "HEAD",
+   "last_checked": "2026-12-29T20:01:20Z"
+  },
+  {
+   "ch": 13,
+   "field": "pagina",
+   "url": "https://huggingface.co/spaces/CommandPrompt/ae-emoji-store",
+   "http": 200,
+   "ok": true,
+   "method": "HEAD",
+   "last_checked": "2026-12-29T20:01:20Z"
+  },
+  {
+   "ch": 14,
+   "field": "embed",
+   "url": "https://commandprompt-neuromitosis-voice.static.hf.space/index.html",
+   "http": 200,
+   "ok": true,
+   "method": "HEAD",
+   "last_checked": "2026-12-29T20:01:20Z"
+  },
+  {
+   "ch": 14,
+   "field": "pagina",
+   "url": "https://huggingface.co/spaces/CommandPrompt/neuromitosis-voice",
+   "http": 200,
+   "ok": true,
+   "method": "HEAD",
+   "last_checked": "2026-12-29T20:01:20Z"
+  },
+  {
+   "ch": 15,
+   "field": "embed",
+   "url": "https://commandprompt-algebrae.static.hf.space/index.html",
+   "http": 200,
+   "ok": true,
+   "method": "HEAD",
+   "last_checked": "2026-12-29T20:01:20Z"
+  },
+  {
+   "ch": 15,
+   "field": "pagina",
+   "url": "https://huggingface.co/spaces/CommandPrompt/algebrae",
+   "http": 200,
+   "ok": true,
+   "method": "HEAD",
+   "last_checked": "2026-12-29T20:01:20Z"
+  },
+  {
+   "ch": 16,
+   "field": "embed",
+   "url": "https://commandprompt-llm-store.static.hf.space/index.html",
+   "http": 200,
+   "ok": true,
+   "method": "HEAD",
+   "last_checked": "2026-12-29T20:01:20Z"
+  },
+  {
+   "ch": 16,
+   "field": "pagina",
+   "url": "https://huggingface.co/spaces/CommandPrompt/llm.store",
+   "http": 200,
+   "ok": true,
+   "method": "HEAD",
+   "last_checked": "2026-12-29T20:01:20Z"
+  },
+  {
+   "ch": 17,
+   "field": "embed",
+   "url": "https://commandprompt-ae-ontology.static.hf.space/index.html",
+   "http": 200,
+   "ok": true,
+   "method": "HEAD",
+   "last_checked": "2026-12-29T20:01:20Z"
+  },
+  {
+   "ch": 17,
+   "field": "pagina",
+   "url": "https://huggingface.co/spaces/CommandPrompt/ae-ontology",
+   "http": 200,
+   "ok": true,
+   "method": "HEAD",
+   "last_checked": "2026-12-29T20:01:20Z"
+  },
+  {
+   "ch": 18,
+   "field": "embed",
+   "url": "https://teologia-design-viewport.static.hf.space/index.html",
+   "http": 200,
+   "ok": true,
+   "method": "HEAD",
+   "last_checked": "2026-12-29T20:01:20Z"
+  },
+  {
+   "ch": 18,
+   "field": "pagina",
+   "url": "https://huggingface.co/spaces/Teologia/design-viewport",
+   "http": 200,
+   "ok": true,
+   "method": "HEAD",
+   "last_checked": "2026-12-29T20:01:20Z"
+  },
+  {
+   "ch": 19,
+   "field": "embed",
+   "url": "https://commandprompt-neuromitosis-com.static.hf.space/index.html",
+   "http": 200,
+   "ok": true,
+   "method": "HEAD",
+   "last_checked": "2026-12-29T20:01:20Z"
+  },
+  {
+   "ch": 19,
+   "field": "pagina",
+   "url": "https://huggingface.co/spaces/CommandPrompt/NEUROMITOSIS.com",
+   "http": 200,
+   "ok": true,
+   "method": "HEAD",
+   "last_checked": "2026-12-29T20:01:20Z"
+  },
+  {
+   "ch": 20,
+   "field": "embed",
+   "url": "https://lutheraninstitute.github.io/ae-advent/",
+   "http": 200,
+   "ok": true,
+   "method": "HEAD",
+   "last_checked": "2026-12-29T20:01:20Z"
+  },
+  {
+   "ch": 20,
+   "field": "pagina",
+   "url": "https://lutheraninstitute.github.io/ae-advent/",
+   "http": 200,
+   "ok": true,
+   "method": "HEAD",
+   "last_checked": "2026-12-29T20:01:20Z"
+  },
+  {
+   "ch": 21,
+   "field": "embed",
+   "url": "https://myaelmendez.github.io/",
+   "http": 200,
+   "ok": true,
+   "method": "HEAD",
+   "last_checked": "2026-12-29T20:01:20Z"
+  },
+  {
+   "ch": 21,
+   "field": "pagina",
+   "url": "https://myaelmendez.github.io/",
+   "http": 200,
+   "ok": true,
+   "method": "HEAD",
+   "last_checked": "2026-12-29T20:01:20Z"
+  },
+  {
+   "ch": 22,
+   "field": "embed",
+   "url": "https://myaelmendez.github.io/ae/",
+   "http": 200,
+   "ok": true,
+   "method": "HEAD",
+   "last_checked": "2026-12-29T20:01:20Z"
+  },
+  {
+   "ch": 22,
+   "field": "pagina",
+   "url": "https://myaelmendez.github.io/ae/",
+   "http": 200,
+   "ok": true,
+   "method": "HEAD",
+   "last_checked": "2026-12-29T20:01:20Z"
+  },
+  {
+   "ch": 23,
+   "field": "embed",
+   "url": "https://commandprompt-ae.static.hf.space/filmreel.html",
+   "http": 200,
+   "ok": true,
+   "method": "HEAD",
+   "last_checked": "2026-12-29T20:01:20Z"
+  },
+  {
+   "ch": 23,
+   "field": "pagina",
+   "url": "https://commandprompt-ae.static.hf.space/filmreel.html",
+   "http": 200,
+   "ok": true,
+   "method": "HEAD",
+   "last_checked": "2026-12-29T20:01:20Z"
+  },
+  {
+   "ch": 24,
+   "field": "embed",
+   "url": "https://commandprompt-frontier-001.static.hf.space/index.html",
+   "http": 200,
+   "ok": true,
+   "method": "HEAD",
+   "last_checked": "2026-12-29T20:01:20Z"
+  },
+  {
+   "ch": 24,
+   "field": "pagina",
+   "url": "https://commandprompt-frontier-001.static.hf.space/index.html",
+   "http": 200,
+   "ok": true,
+   "method": "HEAD",
+   "last_checked": "2026-12-29T20:01:20Z"
+  },
+  {
+   "ch": 25,
+   "field": "embed",
+   "url": "https://commandprompt-vaewport-002.static.hf.space/index.html",
+   "http": 200,
+   "ok": true,
+   "method": "HEAD",
+   "last_checked": "2026-12-29T20:01:20Z"
+  },
+  {
+   "ch": 25,
+   "field": "pagina",
+   "url": "https://commandprompt-vaewport-002.static.hf.space/index.html",
+   "http": 200,
+   "ok": true,
+   "method": "HEAD",
+   "last_checked": "2026-12-29T20:01:20Z"
+  },
+  {
+   "ch": 26,
+   "field": "embed",
+   "url": "https://myaelmendez.github.io/plaeyr-atlas/",
+   "http": 200,
+   "ok": true,
+   "method": "HEAD",
+   "last_checked": "2026-12-29T20:01:20Z"
+  },
+  {
+   "ch": 26,
+   "field": "pagina",
+   "url": "https://myaelmendez.github.io/plaeyr-atlas/",
+   "http": 200,
+   "ok": true,
+   "method": "HEAD",
+   "last_checked": "2026-12-29T20:01:20Z"
+  },
+  {
+   "ch": 27,
+   "field": "embed",
+   "url": "https://commandprompt-ae.static.hf.space/teknium-2026.html",
+   "http": 200,
+   "ok": true,
+   "method": "HEAD",
+   "last_checked": "2026-12-29T20:01:20Z"
+  },
+  {
+   "ch": 27,
+   "field": "pagina",
+   "url": "https://commandprompt-ae.static.hf.space/teknium-2026.html",
+   "http": 200,
+   "ok": true,
+   "method": "HEAD",
+   "last_checked": "2026-12-29T20:01:20Z"
+  },
+  {
+   "ch": 28,
+   "field": "embed",
+   "url": "https://ae-fleet-connect.teologia-7508.chatgpt.site",
+   "http": 200,
+   "ok": true,
+   "method": "HEAD",
+   "last_checked": "2026-12-29T20:01:20Z"
+  },
+  {
+   "ch": 28,
+   "field": "pagina",
+   "url": "https://ae-fleet-connect.teologia-7508.chatgpt.site",
+   "http": 200,
+   "ok": true,
+   "method": "HEAD",
+   "last_checked": "2026-12-29T20:01:20Z"
+  },
+  {
+   "ch": 29,
+   "field": "embed",
+   "url": "https://plaeyr-camara-tiempo.teologia-7508.chatgpt.site",
+   "http": 200,
+   "ok": true,
+   "method": "HEAD",
+   "last_checked": "2026-12-29T20:01:20Z"
+  },
+  {
+   "ch": 29,
+   "field": "pagina",
+   "url": "https://plaeyr-camara-tiempo.teologia-7508.chatgpt.site",
+   "http": 200,
+   "ok": true,
+   "method": "HEAD",
+   "last_checked": "2026-12-29T20:01:20Z"
+  },
+  {
+   "ch": 30,
+   "field": "embed",
+   "url": "https://plaeyr-estandares-para-innovar.teologia-7508.chatgpt.site",
+   "http": 200,
+   "ok": true,
+   "method": "HEAD",
+   "last_checked": "2026-12-29T20:01:20Z"
+  },
+  {
+   "ch": 30,
+   "field": "pagina",
+   "url": "https://plaeyr-estandares-para-innovar.teologia-7508.chatgpt.site",
+   "http": 200,
+   "ok": true,
+   "method": "HEAD",
+   "last_checked": "2026-12-29T20:01:20Z"
+  },
+  {
+   "ch": 31,
+   "field": "embed",
+   "url": "https://graen-paeger-receipt.teologia-7508.chatgpt.site",
+   "http": 200,
+   "ok": true,
+   "method": "HEAD",
+   "last_checked": "2026-12-29T20:01:20Z"
+  },
+  {
+   "ch": 31,
+   "field": "pagina",
+   "url": "https://graen-paeger-receipt.teologia-7508.chatgpt.site",
+   "http": 200,
+   "ok": true,
+   "method": "HEAD",
+   "last_checked": "2026-12-29T20:01:20Z"
+  },
+  {
+   "ch": 32,
+   "field": "embed",
+   "url": "https://tv.xn--l-3fa.app/openai-sites/studio.html",
+   "http": 200,
+   "ok": true,
+   "method": "HEAD",
+   "last_checked": "2026-12-29T20:01:20Z"
+  },
+  {
+   "ch": 32,
+   "field": "pagina",
+   "url": "https://yael-mendez.teologia-7508.chatgpt.site",
+   "http": 200,
+   "ok": true,
+   "method": "HEAD",
+   "last_checked": "2026-12-29T20:01:20Z"
+  },
+  {
+   "ch": 33,
+   "field": "embed",
+   "url": "https://tv.xn--l-3fa.app/openai-channel.html",
+   "http": 200,
+   "ok": true,
+   "method": "HEAD",
+   "last_checked": "2026-12-29T20:01:20Z"
+  },
+  {
+   "ch": 33,
+   "field": "pagina",
+   "url": "https://commandprompt-ae.static.hf.space/openai-channel.html",
+   "http": 200,
+   "ok": true,
+   "method": "HEAD",
+   "last_checked": "2026-12-29T20:01:20Z"
+  },
+  {
+   "ch": 34,
+   "field": "embed",
+   "url": "https://tv.xn--l-3fa.app/zacapa/index.html",
+   "http": 200,
+   "ok": true,
+   "method": "HEAD",
+   "last_checked": "2026-12-29T20:01:20Z"
+  },
+  {
+   "ch": 34,
+   "field": "pagina",
+   "url": "https://commandprompt-ae.static.hf.space/zacapa/index.html",
+   "http": 200,
+   "ok": true,
+   "method": "HEAD",
+   "last_checked": "2026-12-29T20:01:20Z"
+  },
+  {
+   "ch": 35,
+   "field": "embed",
+   "url": "https://lutheraninstitute.github.io/molt-photos/mundo/",
+   "http": 200,
+   "ok": true,
+   "method": "HEAD",
+   "last_checked": "2026-12-29T20:01:20Z"
+  },
+  {
+   "ch": 35,
+   "field": "pagina",
+   "url": "https://lutheraninstitute.github.io/molt-photos/mundo/",
+   "http": 200,
+   "ok": true,
+   "method": "HEAD",
+   "last_checked": "2026-12-29T20:01:20Z"
+  }
+ ],
+ "summary": {
+  "urls": 70,
+  "ok": 69,
+  "failing": 0,
+  "unknown": 1,
+  "missing_metadata": [],
+  "duplicates": []
+ }
+}

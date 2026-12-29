@@ -14,6 +14,13 @@ const Q = new URLSearchParams(location.search);
 const html = document.documentElement;
 const stage = $("stage"), gfx = $("gfx"), fx = $("fx"), fctx = fx.getContext("2d");
 const panel = $("panel");
+const VIEW = Q.get("view");   // ?view=lista | ?view=campo
+/* fold: case- and accent-insensitive key (Æ→ae, Í→i …); slug: shareable ?g= value */
+const fold = s => String(s == null ? "" : s).toLowerCase().replace(/æ/g, "ae").replace(/œ/g, "oe").normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+const slug = s => fold(s).replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+let FQ = [];                  // active filter tokens (folded)
+let ST = null;                // channel status from status.json (null → no dots)
+const STC = {ok: "#00ff9d", unknown: "#8a8473", bad: "#ff4d4d"};
 
 let G = [], CH = [];          // groups {name,color,rgb,chs[],ang,pos}; channels {n,grupo,emoji,nombre,que,g,k}
 let W = 1, H = 1, DPR = 1;
@@ -53,15 +60,38 @@ async function load(){
   const name = (c.grupo || "OTROS").trim();
   if(!(name in idx)){ idx[name] = G.length; G.push({name, chs: []}); }
   const g = idx[name];
-  CH.push({n: i+1, grupo: name, emoji: c.emoji || "•", nombre: c.nombre || ("Canal " + (i+1)), que: c.que || "", g, k: G[g].chs.length});
+  CH.push({n: i+1, grupo: name, emoji: c.emoji || "•", nombre: c.nombre || ("Canal " + (i+1)), que: c.que || "", g, k: G[g].chs.length, m: true, st: null,
+   hay: fold(`${c.nombre || ""} ${c.que || ""} ${name}`)});
   G[g].chs.push(i);
  });
  G.forEach((g, i) => {
-  g.color = PAL[i % PAL.length]; g.rgb = hex2rgb(g.color);
+  g.m = true; g.color = PAL[i % PAL.length]; g.rgb = hex2rgb(g.color);
   g.ang = i / G.length * Math.PI * 2 - Math.PI/2;
   g.pos = [Math.cos(g.ang)*R, 0, Math.sin(g.ang)*R];
  });
 }
+async function fetchStatus(){
+ try{ const r = await fetch("status.json", {cache: "no-cache"}); if(!r.ok) return null; return await r.json(); }
+ catch(e){ return null; }
+}
+function applyStatus(d){
+ if(!d || !Array.isArray(d.channels)) return;
+ const by = {}; d.channels.forEach(e => { (by[e.ch] = by[e.ch] || []).push(e); });
+ CH.forEach(c => { const es = by[c.n] || [];
+  const bad = es.filter(e => e.ok === false);
+  c.st = !es.length ? "unknown" : bad.length ? "bad" : es.some(e => e.ok === true) ? "ok" : "unknown";
+  c.stNote = bad.map(e => `${e.field || "url"} ${e.http ? "HTTP " + e.http : (e.error || "sin respuesta")}`).join(" · "); });
+ let when = "";
+ try{ when = new Date(d.generated_utc).toLocaleString("es", {day: "numeric", month: "short", hour: "2-digit", minute: "2-digit"}); }catch(e){}
+ ST = {when};
+}
+function stTitle(c){
+ if(!ST || !c.st) return "";
+ const w = c.st === "ok" ? "en línea" : c.st === "bad" ? "falla" + (c.stNote ? " (" + c.stNote + ")" : "") : "sin verificar";
+ return w + (ST.when ? " · última verificación " + ST.when : "");
+}
+const stDot = c => ST && c.st ? `<i class="st st-${c.st}" title="${esc(stTitle(c))}" aria-label="${esc(stTitle(c))}"></i>` : "";
+
 function nodePos(c){
  const g = G[c.g], n = g.chs.length, a = c.k / n * Math.PI*2 + orbitT * (.18 + .03*(c.g%3)) + c.g;
  const r = 2.5 + (n > 6 ? (c.k%2)*.7 : 0);
@@ -73,18 +103,18 @@ function buildSprites(t){
  const out = [];
  const push = (p, s, rgb, a) => out.push(p[0],p[1],p[2],s, rgb[0],rgb[1],rgb[2],a);
  G.forEach((g, i) => {
-  const on = i === sel, pulse = RM ? 0 : Math.sin(t*2 + i)*.12, sc = on ? 1.45 : 1;
-  push(g.pos, 3.4*sc, g.rgb, .42 + pulse*.5);
-  push(g.pos, 1.25*sc, g.rgb, 1);
-  push(g.pos, .5*sc, [1,1,1], .9);
+  const on = i === sel, pulse = RM ? 0 : Math.sin(t*2 + i)*.12, sc = on ? 1.45 : 1, dm = g.m ? 1 : .18;
+  push(g.pos, 3.4*sc, g.rgb, (.42 + pulse*.5)*dm);
+  push(g.pos, 1.25*sc, g.rgb, dm);
+  push(g.pos, .5*sc, [1,1,1], .9*dm);
   const rr = 1.9*sc, ra = RM ? 0 : t*.35 + i;
   for(let k = 0; k < 40; k++){ const a = k/40*Math.PI*2 + ra;
-   push([g.pos[0]+Math.cos(a)*rr, Math.sin(a*3+ra)*.12, g.pos[2]+Math.sin(a)*rr], .16, g.rgb, on ? .9 : .45); }
+   push([g.pos[0]+Math.cos(a)*rr, Math.sin(a*3+ra)*.12, g.pos[2]+Math.sin(a)*rr], .16, g.rgb, (on ? .9 : .45)*dm); }
  });
  CH.forEach((c, j) => {
-  const g = G[c.g], p = nodePos(c), on = j === cur, inSel = c.g === sel;
-  push(p, on ? 2.1 : 1.0, g.rgb, on ? .95 : (inSel ? .75 : .5));
-  push(p, .3, [1,1,1], on ? 1 : .6);
+  const g = G[c.g], p = nodePos(c), on = j === cur, inSel = c.g === sel, dm = c.m ? 1 : .12, hit = FQ.length && c.m;
+  push(p, (on ? 2.1 : 1.0)*(c.m ? (hit ? 1.35 : 1) : .7), g.rgb, (on ? .95 : (inSel || hit ? .75 : .5))*dm);
+  push(p, .3, [1,1,1], (on ? 1 : .6)*dm);
  });
  return new Float32Array(out);
 }
@@ -236,24 +266,29 @@ function drawLabels(){
   const fs = Math.max(10, Math.min(15, p.s*.6)), txt = `${g.name} · ${g.chs.length}`;
   fctx.font = `700 ${fs}px ui-monospace,Menlo,Consolas,monospace`;
   const w = fctx.measureText(txt).width + 16, h = fs + 12;
+  const x = W > w + 12 ? Math.max(w/2 + 6, Math.min(W - w/2 - 6, lp.x)) : W/2;   // keep edge labels (ESTÁNDARES, CINE …) on screen in portrait
+  fctx.globalAlpha = g.m ? 1 : .35;
   fctx.fillStyle = "rgba(5,5,5,.82)"; fctx.strokeStyle = g.color; fctx.lineWidth = i === sel ? 2 : 1;
-  fctx.beginPath(); fctx.rect(lp.x - w/2, lp.y - h/2, w, h); fctx.fill(); fctx.stroke();
-  fctx.fillStyle = i === sel ? g.color : "#f2f0e8"; fctx.fillText(txt, lp.x, lp.y + 1);
+  fctx.beginPath(); fctx.rect(x - w/2, lp.y - h/2, w, h); fctx.fill(); fctx.stroke();
+  fctx.fillStyle = i === sel ? g.color : "#f2f0e8"; fctx.fillText(txt, x, lp.y + 1);
+  fctx.globalAlpha = 1;
  });
  CH.forEach((c, j) => {
   const p = proj(nodePos(c)); scrNodes[j] = p; if(!p) return;
   const fs = Math.max(11, Math.min(30, p.s*.95));
   fctx.font = `${fs}px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif`;
-  fctx.globalAlpha = c.g === sel || sel < 0 ? 1 : .55;
+  fctx.globalAlpha = !c.m ? .15 : (c.g === sel || sel < 0 || FQ.length ? 1 : .55);
   fctx.fillText(c.emoji, p.x, p.y);
+  if(ST && c.st){ fctx.fillStyle = STC[c.st]; fctx.beginPath(); fctx.arc(p.x + fs*.55, p.y - fs*.45, Math.max(2.5, fs*.12), 0, Math.PI*2); fctx.fill(); }
   fctx.globalAlpha = 1;
-  if(c.g === sel || j === cur){
-   const t = (j === cur ? "▶ " : "") + c.nombre, f2 = Math.max(10, Math.min(13, p.s*.42));
+  if((c.g === sel && c.m) || j === cur || (FQ.length && c.m)){
+   const t0 = (j === cur ? "▶ " : "") + c.nombre, t = t0.length > 26 ? t0.slice(0, 25) + "…" : t0, f2 = Math.max(10, Math.min(13, p.s*.42));
    fctx.font = `${j === cur ? 700 : 400} ${f2}px ui-monospace,Menlo,Consolas,monospace`;
-   const w = Math.min(fctx.measureText(t).width, 170);
-   fctx.fillStyle = "rgba(5,5,5,.7)"; fctx.fillRect(p.x - w/2 - 4, p.y + fs*.62, w + 8, f2 + 6);
+   const w = fctx.measureText(t).width;
+   const x = W > w + 16 ? Math.max(w/2 + 8, Math.min(W - w/2 - 8, p.x)) : W/2;
+   fctx.fillStyle = "rgba(5,5,5,.7)"; fctx.fillRect(x - w/2 - 4, p.y + fs*.62, w + 8, f2 + 6);
    fctx.fillStyle = j === cur ? "#00ff9d" : "#e8e6df";
-   fctx.fillText(t.length > 26 ? t.slice(0, 25) + "…" : t, p.x, p.y + fs*.62 + f2/2 + 3);
+   fctx.fillText(t, x, p.y + fs*.62 + f2/2 + 3);
   }
  });
 }
@@ -298,6 +333,10 @@ function focusDist(){ return portrait() ? 20 : 13; }
 
 /* ── selection & panel ───────────────────────────────── */
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function setURL(k, v){
+ try{ const u = new URL(location.href); u.searchParams.delete("g"); u.searchParams.delete("ch");
+  if(k) u.searchParams.set(k, v); history.replaceState(null, "", u.pathname + u.search + u.hash); }catch(e){}
+}
 function aimAt(g){ want.tgt = G[g].pos.slice(); want.yaw = G[g].ang; want.pitch = portrait() ? .55 : .42; want.dist = focusDist(); }
 function focusGroup(i, kb){
  if(!G.length) return;
@@ -306,9 +345,9 @@ function focusGroup(i, kb){
  panel.innerHTML = `<div class="k">GRUPO//${String(sel+1).padStart(2,"0")} · ${g.chs.length} ${g.chs.length === 1 ? "canal" : "canales"}</div>
   <h2 style="color:${g.color}">${esc(g.name)}</h2>
   <p class="en">Elegí un canal · pick a channel</p>
-  <ul class="chlist">${g.chs.map(j => `<li><button type="button" data-ch="${j}"><span class="n">CH ${CH[j].n}</span><span>${esc(CH[j].emoji)} ${esc(CH[j].nombre)}</span></button></li>`).join("")}</ul>`;
+  <ul class="chlist">${g.chs.map(j => `<li${CH[j].m ? "" : ' class="nomatch"'}><button type="button" data-ch="${j}"><span class="n">CH ${CH[j].n}</span><span>${esc(CH[j].emoji)} ${esc(CH[j].nombre)}</span>${stDot(CH[j])}</button></li>`).join("")}</ul>`;
  panel.querySelectorAll("button[data-ch]").forEach(b => b.onclick = () => openChannel(+b.dataset.ch, true));
- panel.classList.add("on"); setOffsets(); syncChips();
+ panel.classList.add("on"); setOffsets(); syncChips(); setURL("g", slug(g.name));
  if(kb){ const b = panel.querySelector("button[data-ch]"); if(b && document.activeElement !== stage) b.focus({preventScroll: true}); }
 }
 function openChannel(j, focusTune){
@@ -318,13 +357,13 @@ function openChannel(j, focusTune){
  panel.innerHTML = `<button type="button" class="btn" id="pBack">← ${esc(c.grupo)}</button>
   <div class="k" style="margin-top:10px">CH ${c.n} · ${esc(c.grupo)}</div>
   <h2>${esc(c.emoji)} ${esc(c.nombre)}</h2>
-  <div class="card">${badge}<div class="meta"><p class="que">${esc(c.que)}</p><p class="en">Tune in on æ TV · ?ch=${c.n}</p></div></div>
+  <div class="card">${badge}<div class="meta"><p class="que">${esc(c.que)}</p><p class="en">Tune in on æ TV · ?ch=${c.n}</p>${ST && c.st ? `<p class="en stl">${stDot(c)} ${esc(stTitle(c))}</p>` : ""}</div></div>
   <div class="acts"><a class="tune" id="pTune" href="../?ch=${c.n}">▶ Sintonizar</a></div>`;
  $("pBack").onclick = () => focusGroup(sel, true);
- panel.classList.add("on"); setOffsets(); syncChips();
+ panel.classList.add("on"); setOffsets(); syncChips(); setURL("ch", c.n);
  if(focusTune) $("pTune").focus({preventScroll: true});
 }
-function resetView(){ sel = -1; cur = -1; panel.classList.remove("on"); panel.innerHTML = ""; setHome(); setOffsets(); syncChips(); }
+function resetView(){ sel = -1; cur = -1; panel.classList.remove("on"); panel.innerHTML = ""; setHome(); setOffsets(); syncChips(); setURL(); }
 function syncChips(){ document.querySelectorAll(".chip").forEach((b, i) => b.setAttribute("aria-pressed", String(i === sel))); }
 function buildLegend(){
  const el = $("legend"); el.innerHTML = "";
@@ -333,14 +372,36 @@ function buildLegend(){
 }
 function buildList(){
  const box = document.querySelector("#lista"); if(!box) return;
- const parts = G.map(g => `<h2>${esc(g.name)} · ${g.chs.length}</h2><ul>${g.chs.map(j => { const c = CH[j];
-  return `<li><a href="../?ch=${c.n}"><b>CH ${c.n} · ${esc(c.emoji)} ${esc(c.nombre)}</b><span>${esc(c.que)}</span></a></li>`; }).join("")}</ul>`).join("");
+ const parts = G.map((g, i) => `<section data-g="${i}"><h2>${esc(g.name)} · ${g.chs.length}</h2><ul>${g.chs.map(j => { const c = CH[j];
+  return `<li data-ch="${j}"><a href="../?ch=${c.n}"><b>CH ${c.n} · ${esc(c.emoji)} ${esc(c.nombre)} ${stDot(c)}</b><span>${esc(c.que)}</span></a></li>`; }).join("")}</ul></section>`).join("")
+  + `<p id="lnone" hidden>Ningún canal coincide · no matching channel</p>`;
  const start = box.innerHTML.indexOf("<!--LIST-->"), end = box.innerHTML.indexOf("<!--/LIST-->");
  if(start >= 0 && end > start) box.innerHTML = box.innerHTML.slice(0, start) + "<!--LIST-->" + parts + box.innerHTML.slice(end);
  wireListButtons();
 }
-function wireListButtons(){ const b = $("bField"); if(b){ b.hidden = false; b.onclick = () => showList(false); } }
-function showList(on){ html.classList.toggle("showlist", on); if(on){ window.scrollTo(0,0); const b = $("bField"); if(b) b.focus({preventScroll:true}); } else { resize(); loop(); stage.focus({preventScroll:true}); } }
+function wireListButtons(){ const b = $("bField"); if(b){ b.hidden = false; b.onclick = () => showList(false); } const lf = $("lfind"); if(lf) lf.hidden = false; filterList(); }
+function showList(on, quiet){ html.classList.toggle("showlist", on); if(on){ window.scrollTo(0,0); const b = $("bField"); if(b && !quiet) b.focus({preventScroll:true}); } else { resize(); loop(); stage.focus({preventScroll:true}); } }
+
+/* ── quick filter: / (field) or the LISTA search box; Esc clears ── */
+function applyFilter(q){
+ FQ = fold(q).split(/\s+/).filter(Boolean);
+ CH.forEach(c => { c.m = !FQ.length || FQ.every(t => c.hay.includes(t)); });
+ G.forEach(g => { g.m = g.chs.some(j => CH[j].m); });
+ const n = CH.filter(c => c.m).length, txt = FQ.length ? `${n}/${CH.length}` : "";
+ ["q", "ql"].forEach(id => { const el = $(id); if(el && el.value !== q) el.value = q; });
+ ["qn", "qln"].forEach(id => { const el = $(id); if(el) el.textContent = txt; });
+ $("find").hidden = !FQ.length && document.activeElement !== $("q");
+ if(panel.classList.contains("on") && cur < 0 && sel >= 0) panel.querySelectorAll(".chlist li").forEach(li => { const j = +li.querySelector("button").dataset.ch; li.classList.toggle("nomatch", !CH[j].m); });
+ filterList();
+}
+function filterList(){
+ document.querySelectorAll("#lista li[data-ch]").forEach(li => { li.hidden = !CH[+li.dataset.ch].m; });
+ document.querySelectorAll("#lista section[data-g]").forEach(s => { s.hidden = !G[+s.dataset.g].m; });
+ const none = $("lnone"); if(none) none.hidden = !FQ.length || G.some(g => g.m);
+}
+function openFind(){ const f = $("find"); f.hidden = false; const q = $("q"); q.focus({preventScroll: true}); q.select(); }
+function clearFind(){ applyFilter(""); $("find").hidden = true; }
+function firstMatch(){ return CH.findIndex(c => c.m); }
 
 /* ── input ───────────────────────────────────────────── */
 let drag = null; const ptrs = new Map(); let pinch0 = 0, dist0 = 0;
@@ -382,6 +443,15 @@ function pick(x, y){
 }
 document.addEventListener("keydown", e => {
  if(e.altKey || e.ctrlKey || e.metaKey) return;
+ const ae = document.activeElement, inQ = ae && (ae.id === "q" || ae.id === "ql");
+ if(inQ){
+  if(e.key === "Escape"){ e.preventDefault();
+   if(ae.value){ applyFilter(""); } else if(ae.id === "q"){ clearFind(); stage.focus({preventScroll: true}); } else ae.blur(); }
+  else if(e.key === "Enter" && ae.id === "q"){ e.preventDefault(); const j = firstMatch(); if(j >= 0) openChannel(j, true); }
+  else if(e.key === "ArrowDown" && ae.id === "q"){ e.preventDefault(); const j = firstMatch(); if(j >= 0) openChannel(j, true); }
+  return;
+ }
+ if(e.key === "/" && G.length){ e.preventDefault(); if(html.classList.contains("showlist")){ const ql = $("ql"); if(ql){ ql.focus(); ql.select(); } } else openFind(); return; }
  const back = e.key === "Escape" || e.key === "GoBack" || e.keyCode === 10009 || e.keyCode === 461 ||
   (e.key === "Backspace" && !/INPUT|TEXTAREA/.test(document.activeElement.tagName));
  if(html.classList.contains("showlist")){ if(back){ e.preventDefault(); showList(false); } return; }
@@ -405,7 +475,7 @@ document.addEventListener("keydown", e => {
   else focusGroup(0, false);
   return;
  }
- if(back){ e.preventDefault(); if(cur >= 0){ focusGroup(sel, false); stage.focus({preventScroll:true}); } else if(sel >= 0) resetView(); return; }
+ if(back){ e.preventDefault(); if(cur >= 0){ focusGroup(sel, false); stage.focus({preventScroll:true}); } else if(sel >= 0) resetView(); else if(FQ.length || !$("find").hidden) clearFind(); return; }
  if(onCtl) return;
  if(k === "o") $("bOrbit").click(); else if(k === "n") $("bNext").click(); else if(k === "r") $("bReset").click(); else if(k === "l") $("bList").click();
 });
@@ -413,16 +483,20 @@ $("bOrbit").onclick = e => { auto = !auto; e.currentTarget.setAttribute("aria-pr
 $("bNext").onclick = () => focusGroup(sel + 1, false);
 $("bReset").onclick = () => resetView();
 $("bList").onclick = () => showList(true);
+$("bFind").onclick = () => { if($("find").hidden) openFind(); else clearFind(); };
+document.addEventListener("input", e => { const t = e.target; if(t && (t.id === "q" || t.id === "ql")) applyFilter(t.value); });   // delegated: buildList rewrites #lista
 $("bOrbit").setAttribute("aria-pressed", String(auto));
 addEventListener("resize", resize);
 
 /* ── boot ────────────────────────────────────────────── */
 async function boot(){
+ const stP = fetchStatus();
  try{ await load(); }
  catch(err){
   console.warn("discover: no pude leer canales.json:", err);
   html.classList.add("showlist"); $("boot").classList.add("done"); return;
  }
+ applyStatus(await stP);
  buildLegend(); buildList();
  W = Math.max(1, stage.clientWidth || innerWidth); H = Math.max(1, stage.clientHeight || innerHeight);
  const want2d = Q.get("gfx") === "2d";
@@ -437,11 +511,14 @@ async function boot(){
  cam.yaw = want.yaw; cam.pitch = want.pitch; cam.dist = want.dist * (RM ? 1 : 1.25);
  const qch = parseInt(Q.get("ch"), 10), qg = Q.get("g");
  if(qch >= 1 && qch <= CH.length) openChannel(qch - 1, false);
- else if(qg){ const i = G.findIndex(g => g.name.toLowerCase() === qg.toLowerCase()); if(i >= 0) focusGroup(i, false); }
+ else if(qg){ const k = slug(qg), i = G.findIndex(g => slug(g.name) === k); if(i >= 0) focusGroup(i, false); }
  loop();
+ // reduced motion starts calm: orbit paused (auto = !RM) and, unless a link asked for a group/channel or ?view=campo, in the plain list
+ if(VIEW === "lista" || (RM && VIEW !== "campo" && sel < 0)) showList(true, true);
  setTimeout(() => $("boot").classList.add("done"), RM ? 0 : 700);
  window.__discover = {get backend(){ return backend; }, get gpuNote(){ return gpuNote; }, groups: () => G.map(g => ({name: g.name, n: g.chs.length})),
-  nodes: () => CH.length, screen: () => ({nodes: scrNodes, cores: scrCores}), focusGroup, openChannel, resetView};
+  nodes: () => CH.length, screen: () => ({nodes: scrNodes, cores: scrCores}), focusGroup, openChannel, resetView, filter: applyFilter, matches: () => CH.filter(c => c.m).map(c => c.n),
+  status: () => ST && CH.map(c => c.st), slug};
  html.dataset.ready = "1";
 }
 boot();

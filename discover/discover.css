@@ -102,3 +102,21 @@ html.js.showlist #stage,html.js.showlist #hud,html.js.showlist .vig,html.js.show
 #lista li a b{font-size:14px}
 #lista li a span{font-size:12px;color:var(--muted);margin-top:2px}
 #lista .btn{margin:6px 6px 0 0}
+
+/* quick filter + channel status dots */
+.find{display:flex;align-items:center;gap:8px;pointer-events:auto;width:min(100%,420px)}
+.find[hidden]{display:none}
+.find input{flex:1;min-width:0;min-height:44px;border:1px solid var(--gold);background:rgba(8,8,7,.92);color:var(--ink);font:13px var(--mono);padding:0 12px;border-radius:0;-webkit-appearance:none;appearance:none}
+.find input::placeholder{color:var(--muted)}
+.find .qn{font-size:11px;color:var(--emerald);letter-spacing:.08em;min-width:3em}
+#lista .lfind{margin:12px 0 4px;width:100%;max-width:520px}
+#lista .lfind label{font-size:12px;color:var(--gold);white-space:nowrap}
+#lista section[hidden],#lista li[hidden],#lista p[hidden]{display:none}
+.chlist li.nomatch{opacity:.35}
+.st{display:inline-block;width:7px;height:7px;border-radius:50%;vertical-align:middle;margin-left:6px;flex:0 0 auto}
+.st-ok{background:#00ff9d;box-shadow:0 0 6px rgba(0,255,157,.6)}
+.st-unknown{background:#8a8473}
+.st-bad{background:#ff4d4d;box-shadow:0 0 6px rgba(255,77,77,.6)}
+.chlist .st{margin-left:auto}
+#panel .stl{display:flex;align-items:center;gap:6px}
+#panel .stl .st{margin-left:0}

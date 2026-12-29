@@ -34,14 +34,16 @@
    <span class="live"><span class="dot"></span><span class="tag">DISCOVER</span></span>
   </div>
   <div class="legend" id="legend" role="toolbar" aria-label="Grupos · groups"></div>
+  <div class="find" id="find" role="search" hidden><label class="sr" for="q">Filtrar canales · filter channels</label><input id="q" type="search" placeholder="filtrar canales… (Esc limpia)" autocomplete="off" spellcheck="false" enterkeyhint="go"><span class="qn" id="qn" aria-live="polite"></span></div>
  </div>
  <section id="panel" aria-live="polite"></section>
  <div class="bottom">
-  <div class="hint" id="hint">Arrastrá para orbitar · tocá un núcleo · ← → grupos, ↑ ↓ canales · <span lang="en">drag to orbit, tap a core</span></div>
+  <div class="hint" id="hint">Arrastrá para orbitar · tocá un núcleo · ← → grupos, ↑ ↓ canales, / filtra · <span lang="en">drag to orbit, tap a core</span></div>
   <div class="ctrls">
    <button class="btn" id="bOrbit" aria-pressed="true" title="Auto-orbit">⟳ <span>AUTO-ORBIT</span></button>
    <button class="btn" id="bNext" title="Siguiente grupo · next cluster">⏭ <span>SIGUIENTE</span></button>
    <button class="btn" id="bReset" title="Reiniciar vista · reset view">⌖ <span>RESET</span></button>
+   <button class="btn" id="bFind" title="Filtrar canales · filter (/)" aria-label="Filtrar canales">🔍</button>
    <button class="btn" id="bList" title="Lista simple · plain list">☰ <span>LISTA</span></button>
    <a class="btn" id="bHome" href="../" title="æ TV">📺 <span>æ TV</span></a>
   </div>
@@ -52,6 +54,7 @@
  <h1>🧭 æ TV · discover</h1>
  <p>La guía de æ TV: cada grupo es un núcleo y cada canal orbita a su alrededor. Elegí un canal y sintonizalo. <span lang="en">The æ TV guide — pick a channel and tune in.</span></p>
  <p><a class="btn" href="../">📺 Abrir æ TV</a> <a class="btn" href="../aeqr/">▦ æQR</a> <button class="btn" id="bField" type="button" hidden>🧭 Volver al campo</button></p>
+ <p class="find lfind" id="lfind" role="search" hidden><label for="ql">⌕ Filtrar</label> <input id="ql" type="search" placeholder="nombre, tema o grupo… (Esc limpia)" autocomplete="off" spellcheck="false"> <span class="qn" id="qln" aria-live="polite"></span></p>
  <!--LIST-->
 <h2>PORTADA · 1</h2>
 <ul>

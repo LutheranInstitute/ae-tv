@@ -25,6 +25,10 @@ Cada hora (minuto 17) y a mano (*Run workflow*), `.github/workflows/sync-from-hf
 - Lee `../canales.json` en vivo, así sigue a la sincronización horaria sin tocar `tv.html`, `index.html` ni `canales.json`.
 - Tres caminos: **WebGPU** (sprites instanciados aditivos, con chequeo de salud de la cola), **Canvas2D** (respaldo automático, o forzado con `?gfx=2d`) y una **lista HTML** sin JavaScript (también en ☰ LISTA). `?ch=N` o `?g=CINE` abren directo un canal o un grupo.
 - Cero pedidos a otros orígenes (sin CDN, sin fuentes externas, sin servicios de QR). Movimiento reducido: sin auto-órbita ni animación.
+- Enlaces compartibles: `?g=cine`, `?g=paegr`, `?g=simbolos`, `?g=openai-sites` (sin mayúsculas ni acentos) y `?ch=N`; la URL se actualiza al enfocar un grupo o canal. `?view=lista` / `?view=campo` fuerzan la vista.
+- Filtro rápido: tecla `/` (o ⌕, o el buscador de LISTA) filtra por nombre, tema y grupo sin acentos; Esc limpia. En el campo atenúa lo que no coincide.
+- Movimiento reducido (`prefers-reduced-motion`): arranca con el auto-orbit en pausa y en la LISTA.
+- Estado de canales: `scripts/check_channels.py` (stdlib) prueba cada embed/pagina/audio una vez y escribe `discover/status.json`; el workflow diario `check-channels.yml` lo commitea solo si cambia (o cada 7 días). Puntos: verde en línea, gris sin saber (el host bloquea robots), rojo falla. Sin `status.json` no hay puntos. No toca `canales.json`.
 - Archivos: `discover/index.html`, `discover/discover.css`, `discover/discover.js`; `python3 discover/build_list.py` regenera la lista sin JS desde `canales.json`. Badge `aeqr/discover.svg/png` (lo genera `scripts/make_aeqr.py`).
 - Diseño adaptado de [aiPODCAST.me Discover](https://myaelmendez.github.io/aipodcast_me/discover.html) de Yæl Méndez (MYaelMendez/aipodcast_me), reescrito sin three.js.
 
