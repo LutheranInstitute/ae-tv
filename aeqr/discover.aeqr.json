@@ -1,0 +1,39 @@
+{
+  "schema": "aeqr 0.1",
+  "id": "aeqr://lutheraninstitute/ae-tv/discover",
+  "kind": "guide",
+  "name": "🧭 æ TV · discover",
+  "version": "0.1.0",
+  "parent": "aeqr://lutheraninstitute/ae-tv",
+  "location": {
+    "repo": "https://github.com/LutheranInstitute/ae-tv",
+    "path": "aeqr/discover.svg",
+    "render": "https://tv.xn--l-3fa.app/discover/",
+    "badge_png": "https://tv.xn--l-3fa.app/aeqr/discover.png"
+  },
+  "capabilities": [
+    {
+      "name": "open",
+      "target": "https://tv.xn--l-3fa.app/discover/",
+      "risk": "none",
+      "approval": false
+    }
+  ],
+  "authority": {
+    "principal": "Yael Méndez",
+    "inherits_to_forks": false
+  },
+  "invariant": "context inherits, authority doesn't; scanning opens, never acts",
+  "provenance": {
+    "license": {
+      "code": "MIT",
+      "content": "CC BY 4.0"
+    },
+    "source": "canales.json (mirror of HF Space CommandPrompt/ae)"
+  },
+  "witness": {
+    "alg": "sha256",
+    "of": "aeqr/discover.svg",
+    "digest": "fc1098a863d07b241077a34fd3970e92390067df3517c77a29113f401cb768b5"
+  }
+}

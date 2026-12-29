@@ -27,7 +27,13 @@ YEL, BLU, GRN = "#F5C400", "#1E5BD8", "#1E9E4A"   # 🟨🟦🟩 marco del Insti
 
 
 def url_for(n):
+    if n == "discover":
+        return f"{BASE}discover/"
     return BASE if n is None else f"{BASE}?ch={n}&aeqr=tv-ch{n}"
+
+
+def key_for(n):
+    return "tv" if n is None else ("discover" if n == "discover" else f"ch{n}")
 
 
 def qr_matrix(data):
@@ -113,11 +119,11 @@ def png_badge(data, caption, scale=4):
 
 
 def manifest(n, name, svg_bytes):
-    key = "tv" if n is None else f"ch{n}"
+    key = key_for(n)
     return {
         "schema": "aeqr 0.1",
         "id": PARENT if n is None else f"{PARENT}/{key}",
-        "kind": "tv" if n is None else "channel",
+        "kind": "tv" if n is None else ("guide" if n == "discover" else "channel"),
         "name": name,
         "version": VERSION,
         "parent": None if n is None else PARENT,
@@ -179,9 +185,12 @@ def write_pages(chans):
            f'<p>Escaneá cualquier badge con tu teléfono, un teléfono prepago, tu compu o tu tele y sintonizás ese canal. Son {len(chans)} canales.</p>'
            '<p class="en">Scan any badge with a phone, burner phone, PC or smart TV to tune in. Scanning opens, never acts.</p>'
            '<a class="btn" href="print.html">Imprimir hoja · Print sheet</a>'
+           '<a class="btn" href="../discover/" style="background:#fff">🧭 discover · guía</a>'
            f'<a class="btn" href="{BASE}" style="background:#fff">Abrir æ TV</a></header><main>'
            f'<div class="root"><img src="tv.svg" alt="æQR de toda la TV" width="132" height="162">'
            '<p><b>æQR://tv</b><br>Toda la parrilla de æ TV.<br><span class="en">The whole TV.</span></p></div>'
+           f'<div class="root"><a href="../discover/"><img src="discover.svg" alt="æQR de la guía discover" width="132" height="162"></a>'
+           '<p><b>æQR://tv/discover</b><br>🧭 La guía: cada grupo es un núcleo, cada canal orbita.<br><span class="en">The guide as a discovery field.</span></p></div>'
            f'<ul class="grid">{"".join(items)}</ul></main>'
            '<footer><p>El contexto se hereda, la autoridad no. Cada badge tiene su manifiesto <code>chN.aeqr.json</code> (aeqr 0.1).</p>'
            '<p>Yæl Méndez · #OpenSourceWare · Instituto Luterano Latinoamericano (L://) · código MIT · contenido CC BY 4.0</p></footer>'
@@ -207,17 +216,17 @@ def write_pages(chans):
 def main():
     chans = json.load(open(os.path.join(ROOT, "canales.json"), encoding="utf-8"))["canales"]
     os.makedirs(OUT, exist_ok=True)
-    jobs = [(None, "æ TV · tv.æl.app", "æQR://tv")] + \
+    jobs = [(None, "æ TV · tv.æl.app", "æQR://tv"), ("discover", "🧭 æ TV · discover", "æQR://tv/discover")] + \
            [(i, f"{c.get('emoji','')} {c.get('nombre','')}".strip(), f"æQR://tv/ch{i}") for i, c in enumerate(chans, 1)]
     for n, name, cap in jobs:
-        key = "tv" if n is None else f"ch{n}"
+        key = key_for(n)
         svg = svg_badge(url_for(n), cap, name).encode("utf-8")
         open(os.path.join(OUT, f"{key}.svg"), "wb").write(svg)
         open(os.path.join(OUT, f"{key}.png"), "wb").write(png_badge(url_for(n), cap))
         json.dump(manifest(n, name, svg), open(os.path.join(OUT, f"{key}.aeqr.json"), "w", encoding="utf-8"),
                   ensure_ascii=False, indent=2)
     write_pages(chans)
-    print(f"aeqr: {len(jobs)} badges ({len(chans)} canales + raíz)")
+    print(f"aeqr: {len(jobs)} badges ({len(chans)} canales + raíz + discover)")
     if "--verify" in sys.argv:
         sys.exit(verify(jobs))
 
@@ -252,7 +261,7 @@ def verify(jobs):
     """Decode every PNG at full size and downscaled to 120 px wide; each must return its exact URL."""
     ds, bad = _decoders(), 0
     for n, _, _ in jobs:
-        key = "tv" if n is None else f"ch{n}"
+        key = key_for(n)
         im = Image.open(os.path.join(OUT, f"{key}.png")).convert("RGB")
         w, h = im.size
         small = im.resize((120, round(h * 120 / w)), Image.LANCZOS)

@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#050505">
+<meta name="color-scheme" content="dark">
+<title>æ TV · discover · la guía como campo</title>
+<meta name="description" content="La guía de æ TV como campo de descubrimiento: cada grupo es un núcleo, cada canal orbita. WebGPU, Canvas2D o lista simple.">
+<link rel="canonical" href="https://tv.xn--l-3fa.app/discover/">
+<link rel="stylesheet" href="discover.css">
+<script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+
+<div id="stage" role="application" aria-label="Campo de canales de æ TV. Flechas ← → cambian de grupo, ↑ ↓ recorren sus canales, Enter sintoniza, Esc vuelve." tabindex="0">
+ <canvas id="gfx"></canvas>
+ <canvas id="fx"></canvas>
+</div>
+<div class="vig"></div>
+<div class="scan"></div>
+
+<div id="boot" aria-hidden="true">
+ <div class="bg">æ</div>
+ <div class="bl">SINTONIZANDO LA GUÍA</div>
+ <div class="bl" id="bootmode">GPU://PROBING</div>
+</div>
+
+<div id="hud">
+ <div class="top">
+  <div class="bar">
+   <b>æ:/tv.æl.app/discover</b>
+   <span id="mode">GPU://PROBING</span>
+   <span class="live"><span class="dot"></span><span class="tag">DISCOVER</span></span>
+  </div>
+  <div class="legend" id="legend" role="toolbar" aria-label="Grupos · groups"></div>
+ </div>
+ <section id="panel" aria-live="polite"></section>
+ <div class="bottom">
+  <div class="hint" id="hint">Arrastrá para orbitar · tocá un núcleo · ← → grupos, ↑ ↓ canales · <span lang="en">drag to orbit, tap a core</span></div>
+  <div class="ctrls">
+   <button class="btn" id="bOrbit" aria-pressed="true" title="Auto-orbit">⟳ <span>AUTO-ORBIT</span></button>
+   <button class="btn" id="bNext" title="Siguiente grupo · next cluster">⏭ <span>SIGUIENTE</span></button>
+   <button class="btn" id="bReset" title="Reiniciar vista · reset view">⌖ <span>RESET</span></button>
+   <button class="btn" id="bList" title="Lista simple · plain list">☰ <span>LISTA</span></button>
+   <a class="btn" id="bHome" href="../" title="æ TV">📺 <span>æ TV</span></a>
+  </div>
+ </div>
+</div>
+
+<main id="lista">
+ <h1>🧭 æ TV · discover</h1>
+ <p>La guía de æ TV: cada grupo es un núcleo y cada canal orbita a su alrededor. Elegí un canal y sintonizalo. <span lang="en">The æ TV guide — pick a channel and tune in.</span></p>
+ <p><a class="btn" href="../">📺 Abrir æ TV</a> <a class="btn" href="../aeqr/">▦ æQR</a> <button class="btn" id="bField" type="button" hidden>🧭 Volver al campo</button></p>
+ <!--LIST-->
+<h2>PORTADA · 1</h2>
+<ul>
+<li><a href="../?ch=1"><b>CH 1 · 🦞 Why the lobster emojis?</b><span>CLI🏪LLC · la portada, en autoplay sin sonido</span></a></li>
+</ul>
+<h2>CINE · 9</h2>
+<ul>
+<li><a href="../?ch=2"><b>CH 2 · 📺 PLÆYR · Enquiridión</b><span>Teología.ai · cuatro películas 9:16 selladas</span></a></li>
+<li><a href="../?ch=3"><b>CH 3 · 🎬 PLÆYR</b><span>Rust × WASM dibuja cada píxel</span></a></li>
+<li><a href="../?ch=4"><b>CH 4 · 🏙️ æCiudad · Seúl</b><span>Ciudades por receta en Rust/WASM</span></a></li>
+<li><a href="../?ch=5"><b>CH 5 · 🧠 æArc · el vado</b><span>Agentes con autoridad æ0–æ3 y recibos</span></a></li>
+<li><a href="../?ch=6"><b>CH 6 · 📜 ScrollGenius 3000</b><span>Teleprompter para la voz de los films 9:16</span></a></li>
+<li><a href="../?ch=23"><b>CH 23 · 🎬 Film Reel 001 · Abre el taller</b><span>#OSW · 90 s · Neuromitosis · filmreel.llm</span></a></li>
+<li><a href="../?ch=24"><b>CH 24 · 🌊 FRONTIER 001 · La fábrica que aprende</b><span>38 segundos · voz wæsm · oleaje desde 0:00 · #OSW</span></a></li>
+<li><a href="../?ch=25"><b>CH 25 · 📟 VÆWPORT 002 · La cabina que se duplica</b><span>32 segundos · voz wæsm · #OSW</span></a></li>
+<li><a href="../?ch=34"><b>CH 34 · 🎬 Zacapa.ai · Zacapamericana</b><span>Siete episodios · Atlántico, Shenzhen, Tokio, Santorini, Coronado, Chicago y regreso a Zacapa · Tiny Voca LATAM</span></a></li>
+</ul>
+<h2>RADIO · 4</h2>
+<ul>
+<li><a href="../?ch=7"><b>CH 7 · 📻 MPR News</b><span>Minnesota Public Radio · KNOW 91.1</span></a></li>
+<li><a href="../?ch=8"><b>CH 8 · 🎸 The Current</b><span>Minnesota Public Radio · KCMP 89.3</span></a></li>
+<li><a href="../?ch=9"><b>CH 9 · 🎻 YourClassical MPR</b><span>Minnesota Public Radio · clásica</span></a></li>
+<li><a href="../?ch=10"><b>CH 10 · 📻 NPR · Texas Public Radio</b><span>KSTX · radio en vivo</span></a></li>
+</ul>
+<h2>PÆGR · 4</h2>
+<ul>
+<li><a href="../?ch=11"><b>CH 11 · 📟 PÆGR Holomesh</b><span>Pager 4D OpenSourceWare, sin GPU</span></a></li>
+<li><a href="../?ch=12"><b>CH 12 · 📟 PÆGR Sideways</b><span>Gira un teléfono viejo y ponlo a trabajar</span></a></li>
+<li><a href="../?ch=26"><b>CH 26 · 🔬 æ://space · Atlas 4D</b><span>PLÆYR · atlas interactivo Rust/WASM · 102 direcciones</span></a></li>
+<li><a href="../?ch=27"><b>CH 27 · 🪽 Teknium 2026 · Hermes Agent</b><span>Caso de estudio independiente · Atlas 4D · 64 lanzamientos y sus fuentes</span></a></li>
+</ul>
+<h2>SÍMBOLOS · 3</h2>
+<ul>
+<li><a href="../?ch=13"><b>CH 13 · 😊 æ.store</b><span>Rosetta Unicode del registro de emoji Æ</span></a></li>
+<li><a href="../?ch=14"><b>CH 14 · 🗣️ Neuromitosis · Voz</b><span>La voz para Unicode</span></a></li>
+<li><a href="../?ch=15"><b>CH 15 · 🏛️ Algebræ</b><span>El Álgebra de Yael · siete estructuras</span></a></li>
+</ul>
+<h2>ESTÁNDARES · 3</h2>
+<ul>
+<li><a href="../?ch=16"><b>CH 16 · 📦 llm.store</b><span>Agentes .llm llm/1 firmados con OMS</span></a></li>
+<li><a href="../?ch=17"><b>CH 17 · 🧿 æ ontology</b><span>El hub æ://: mundos, principios, relaciones</span></a></li>
+<li><a href="../?ch=18"><b>CH 18 · 📐 Design Viewport</b><span>La pantalla manda: el recetario Diva</span></a></li>
+</ul>
+<h2>CASA · 4</h2>
+<ul>
+<li><a href="../?ch=19"><b>CH 19 · 🧿 NEUROMITOSIS</b><span>La puerta de entrada pública a æ Home</span></a></li>
+<li><a href="../?ch=20"><b>CH 20 · 🧩 æ Advent</b><span>12 días · 24 estrellas · acertijos de computación</span></a></li>
+<li><a href="../?ch=21"><b>CH 21 · 🛸 æ Studio</b><span>El estudio de Yæl Méndez · the æ boy</span></a></li>
+<li><a href="../?ch=22"><b>CH 22 · ⚙️ Agentic Environments</b><span>Haz tuyo tu entorno · cabina de skills æ</span></a></li>
+</ul>
+<h2>OPENAI SITES · 6</h2>
+<ul>
+<li><a href="../?ch=28"><b>CH 28 · ✈️ Fleet Connect</b><span>Ensayo de tres rutas y una sola autorización humana.</span></a></li>
+<li><a href="../?ch=29"><b>CH 29 · 🎥 PLÆYR · Cámara × Tiempo</b><span>Explora cómo la cámara y el tiempo cambian un plano.</span></a></li>
+<li><a href="../?ch=30"><b>CH 30 · 🎛️ PLÆYR · Estándares</b><span>Estándares para innovar con PLÆYR.</span></a></li>
+<li><a href="../?ch=31"><b>CH 31 · 📟 Grææn · Receipt 001</b><span>Un recibo verificable dentro del pæger.</span></a></li>
+<li><a href="../?ch=32"><b>CH 32 · æ æ Studio · Agentic Environments</b><span>Entrada pública de æ Studio y su fábrica de estaciones.</span></a></li>
+<li><a href="../?ch=33"><b>CH 33 · 🟡 OPENAI</b><span>æ Studio · Agentic Environments · Many agents. One principal.</span></a></li>
+</ul>
+<h2>INSTITUTO · 1</h2>
+<ul>
+<li><a href="../?ch=35"><b>CH 35 · 🌎 mundo · guía del Instituto</b><span>Señales públicas en español · cada una abre solo cuando tocás · fuera de la sala</span></a></li>
+</ul>
+ <!--/LIST-->
+ <p style="margin-top:18px;color:var(--muted)">Lista generada al publicar; con JavaScript se lee <a href="../canales.json">canales.json</a> en vivo. Diseño adaptado de aiPODCAST.me Discover (Yæl Méndez). Código MIT · contenido CC BY 4.0.</p>
+</main>
+
+<script src="discover.js" defer></script>
+</body>
+</html>
