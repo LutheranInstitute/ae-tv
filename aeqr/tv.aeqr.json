@@ -1,0 +1,39 @@
+{
+  "schema": "aeqr 0.1",
+  "id": "aeqr://lutheraninstitute/ae-tv",
+  "kind": "tv",
+  "name": "æ TV · tv.æl.app",
+  "version": "0.1.0",
+  "parent": null,
+  "location": {
+    "repo": "https://github.com/LutheranInstitute/ae-tv",
+    "path": "aeqr/tv.svg",
+    "render": "https://tv.xn--l-3fa.app/",
+    "badge_png": "https://tv.xn--l-3fa.app/aeqr/tv.png"
+  },
+  "capabilities": [
+    {
+      "name": "open",
+      "target": "https://tv.xn--l-3fa.app/",
+      "risk": "none",
+      "approval": false
+    }
+  ],
+  "authority": {
+    "principal": "Yael Méndez",
+    "inherits_to_forks": false
+  },
+  "invariant": "context inherits, authority doesn't; scanning opens, never acts",
+  "provenance": {
+    "license": {
+      "code": "MIT",
+      "content": "CC BY 4.0"
+    },
+    "source": "canales.json (mirror of HF Space CommandPrompt/ae)"
+  },
+  "witness": {
+    "alg": "sha256",
+    "of": "aeqr/tv.svg",
+    "digest": "b677c1bb2b218e5891d40d3d613ff68fe4e7f08a407df1e07705e5c2cb7f0666"
+  }
+}

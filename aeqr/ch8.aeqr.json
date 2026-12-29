@@ -1,0 +1,39 @@
+{
+  "schema": "aeqr 0.1",
+  "id": "aeqr://lutheraninstitute/ae-tv/ch8",
+  "kind": "channel",
+  "name": "🎸 The Current",
+  "version": "0.1.0",
+  "parent": "aeqr://lutheraninstitute/ae-tv",
+  "location": {
+    "repo": "https://github.com/LutheranInstitute/ae-tv",
+    "path": "aeqr/ch8.svg",
+    "render": "https://tv.xn--l-3fa.app/?ch=8&aeqr=tv-ch8",
+    "badge_png": "https://tv.xn--l-3fa.app/aeqr/ch8.png"
+  },
+  "capabilities": [
+    {
+      "name": "open",
+      "target": "https://tv.xn--l-3fa.app/?ch=8&aeqr=tv-ch8",
+      "risk": "none",
+      "approval": false
+    }
+  ],
+  "authority": {
+    "principal": "Yael Méndez",
+    "inherits_to_forks": false
+  },
+  "invariant": "context inherits, authority doesn't; scanning opens, never acts",
+  "provenance": {
+    "license": {
+      "code": "MIT",
+      "content": "CC BY 4.0"
+    },
+    "source": "canales.json (mirror of HF Space CommandPrompt/ae)"
+  },
+  "witness": {
+    "alg": "sha256",
+    "of": "aeqr/ch8.svg",
+    "digest": "95391455e29a108f5f6812afc26137b8de0e975e1f808db60f831e089ef008e5"
+  }
+}

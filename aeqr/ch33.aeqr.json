@@ -1,0 +1,39 @@
+{
+  "schema": "aeqr 0.1",
+  "id": "aeqr://lutheraninstitute/ae-tv/ch33",
+  "kind": "channel",
+  "name": "🟡 OPENAI",
+  "version": "0.1.0",
+  "parent": "aeqr://lutheraninstitute/ae-tv",
+  "location": {
+    "repo": "https://github.com/LutheranInstitute/ae-tv",
+    "path": "aeqr/ch33.svg",
+    "render": "https://tv.xn--l-3fa.app/?ch=33&aeqr=tv-ch33",
+    "badge_png": "https://tv.xn--l-3fa.app/aeqr/ch33.png"
+  },
+  "capabilities": [
+    {
+      "name": "open",
+      "target": "https://tv.xn--l-3fa.app/?ch=33&aeqr=tv-ch33",
+      "risk": "none",
+      "approval": false
+    }
+  ],
+  "authority": {
+    "principal": "Yael Méndez",
+    "inherits_to_forks": false
+  },
+  "invariant": "context inherits, authority doesn't; scanning opens, never acts",
+  "provenance": {
+    "license": {
+      "code": "MIT",
+      "content": "CC BY 4.0"
+    },
+    "source": "canales.json (mirror of HF Space CommandPrompt/ae)"
+  },
+  "witness": {
+    "alg": "sha256",
+    "of": "aeqr/ch33.svg",
+    "digest": "eb939066eeb2d50293ee9b28d758d6e4f4b249d40400850ca48bcea1340778d5"
+  }
+}

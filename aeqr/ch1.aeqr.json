@@ -1,0 +1,39 @@
+{
+  "schema": "aeqr 0.1",
+  "id": "aeqr://lutheraninstitute/ae-tv/ch1",
+  "kind": "channel",
+  "name": "🦞 Why the lobster emojis?",
+  "version": "0.1.0",
+  "parent": "aeqr://lutheraninstitute/ae-tv",
+  "location": {
+    "repo": "https://github.com/LutheranInstitute/ae-tv",
+    "path": "aeqr/ch1.svg",
+    "render": "https://tv.xn--l-3fa.app/?ch=1&aeqr=tv-ch1",
+    "badge_png": "https://tv.xn--l-3fa.app/aeqr/ch1.png"
+  },
+  "capabilities": [
+    {
+      "name": "open",
+      "target": "https://tv.xn--l-3fa.app/?ch=1&aeqr=tv-ch1",
+      "risk": "none",
+      "approval": false
+    }
+  ],
+  "authority": {
+    "principal": "Yael Méndez",
+    "inherits_to_forks": false
+  },
+  "invariant": "context inherits, authority doesn't; scanning opens, never acts",
+  "provenance": {
+    "license": {
+      "code": "MIT",
+      "content": "CC BY 4.0"
+    },
+    "source": "canales.json (mirror of HF Space CommandPrompt/ae)"
+  },
+  "witness": {
+    "alg": "sha256",
+    "of": "aeqr/ch1.svg",
+    "digest": "662839be815f65aa1ae3a6d70f1ee9aa46683cea13239f8b1d3e16a4550ae457"
+  }
+}

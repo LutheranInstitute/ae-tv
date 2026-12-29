@@ -1,0 +1,39 @@
+{
+  "schema": "aeqr 0.1",
+  "id": "aeqr://lutheraninstitute/ae-tv/ch14",
+  "kind": "channel",
+  "name": "🗣️ Neuromitosis · Voz",
+  "version": "0.1.0",
+  "parent": "aeqr://lutheraninstitute/ae-tv",
+  "location": {
+    "repo": "https://github.com/LutheranInstitute/ae-tv",
+    "path": "aeqr/ch14.svg",
+    "render": "https://tv.xn--l-3fa.app/?ch=14&aeqr=tv-ch14",
+    "badge_png": "https://tv.xn--l-3fa.app/aeqr/ch14.png"
+  },
+  "capabilities": [
+    {
+      "name": "open",
+      "target": "https://tv.xn--l-3fa.app/?ch=14&aeqr=tv-ch14",
+      "risk": "none",
+      "approval": false
+    }
+  ],
+  "authority": {
+    "principal": "Yael Méndez",
+    "inherits_to_forks": false
+  },
+  "invariant": "context inherits, authority doesn't; scanning opens, never acts",
+  "provenance": {
+    "license": {
+      "code": "MIT",
+      "content": "CC BY 4.0"
+    },
+    "source": "canales.json (mirror of HF Space CommandPrompt/ae)"
+  },
+  "witness": {
+    "alg": "sha256",
+    "of": "aeqr/ch14.svg",
+    "digest": "e7a7125c4d36ec91151b03f0f6b0c0f042c0c8db1ccaac329b348476fbd2377b"
+  }
+}

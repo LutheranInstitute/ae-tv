@@ -1,0 +1,39 @@
+{
+  "schema": "aeqr 0.1",
+  "id": "aeqr://lutheraninstitute/ae-tv/ch11",
+  "kind": "channel",
+  "name": "📟 PÆGR Holomesh",
+  "version": "0.1.0",
+  "parent": "aeqr://lutheraninstitute/ae-tv",
+  "location": {
+    "repo": "https://github.com/LutheranInstitute/ae-tv",
+    "path": "aeqr/ch11.svg",
+    "render": "https://tv.xn--l-3fa.app/?ch=11&aeqr=tv-ch11",
+    "badge_png": "https://tv.xn--l-3fa.app/aeqr/ch11.png"
+  },
+  "capabilities": [
+    {
+      "name": "open",
+      "target": "https://tv.xn--l-3fa.app/?ch=11&aeqr=tv-ch11",
+      "risk": "none",
+      "approval": false
+    }
+  ],
+  "authority": {
+    "principal": "Yael Méndez",
+    "inherits_to_forks": false
+  },
+  "invariant": "context inherits, authority doesn't; scanning opens, never acts",
+  "provenance": {
+    "license": {
+      "code": "MIT",
+      "content": "CC BY 4.0"
+    },
+    "source": "canales.json (mirror of HF Space CommandPrompt/ae)"
+  },
+  "witness": {
+    "alg": "sha256",
+    "of": "aeqr/ch11.svg",
+    "digest": "bc9b154e9435685c4d676c724579b1bed16f703d285652fc01dd0916ea021f68"
+  }
+}

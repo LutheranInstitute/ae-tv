@@ -1,0 +1,39 @@
+{
+  "schema": "aeqr 0.1",
+  "id": "aeqr://lutheraninstitute/ae-tv/ch24",
+  "kind": "channel",
+  "name": "🌊 FRONTIER 001 · La fábrica que aprende",
+  "version": "0.1.0",
+  "parent": "aeqr://lutheraninstitute/ae-tv",
+  "location": {
+    "repo": "https://github.com/LutheranInstitute/ae-tv",
+    "path": "aeqr/ch24.svg",
+    "render": "https://tv.xn--l-3fa.app/?ch=24&aeqr=tv-ch24",
+    "badge_png": "https://tv.xn--l-3fa.app/aeqr/ch24.png"
+  },
+  "capabilities": [
+    {
+      "name": "open",
+      "target": "https://tv.xn--l-3fa.app/?ch=24&aeqr=tv-ch24",
+      "risk": "none",
+      "approval": false
+    }
+  ],
+  "authority": {
+    "principal": "Yael Méndez",
+    "inherits_to_forks": false
+  },
+  "invariant": "context inherits, authority doesn't; scanning opens, never acts",
+  "provenance": {
+    "license": {
+      "code": "MIT",
+      "content": "CC BY 4.0"
+    },
+    "source": "canales.json (mirror of HF Space CommandPrompt/ae)"
+  },
+  "witness": {
+    "alg": "sha256",
+    "of": "aeqr/ch24.svg",
+    "digest": "4167d414f6369673c44e67a37db8a8d30f8d9c9fca0f6abe86d143dc19897d51"
+  }
+}

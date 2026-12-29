@@ -1,0 +1,39 @@
+{
+  "schema": "aeqr 0.1",
+  "id": "aeqr://lutheraninstitute/ae-tv/ch23",
+  "kind": "channel",
+  "name": "🎬 Film Reel 001 · Abre el taller",
+  "version": "0.1.0",
+  "parent": "aeqr://lutheraninstitute/ae-tv",
+  "location": {
+    "repo": "https://github.com/LutheranInstitute/ae-tv",
+    "path": "aeqr/ch23.svg",
+    "render": "https://tv.xn--l-3fa.app/?ch=23&aeqr=tv-ch23",
+    "badge_png": "https://tv.xn--l-3fa.app/aeqr/ch23.png"
+  },
+  "capabilities": [
+    {
+      "name": "open",
+      "target": "https://tv.xn--l-3fa.app/?ch=23&aeqr=tv-ch23",
+      "risk": "none",
+      "approval": false
+    }
+  ],
+  "authority": {
+    "principal": "Yael Méndez",
+    "inherits_to_forks": false
+  },
+  "invariant": "context inherits, authority doesn't; scanning opens, never acts",
+  "provenance": {
+    "license": {
+      "code": "MIT",
+      "content": "CC BY 4.0"
+    },
+    "source": "canales.json (mirror of HF Space CommandPrompt/ae)"
+  },
+  "witness": {
+    "alg": "sha256",
+    "of": "aeqr/ch23.svg",
+    "digest": "67a36795e3943e0e782617fcabf6bc97b1f9ec290312fb302bf2ff05ed04b957"
+  }
+}

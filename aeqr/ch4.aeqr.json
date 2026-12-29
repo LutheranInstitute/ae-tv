@@ -1,0 +1,39 @@
+{
+  "schema": "aeqr 0.1",
+  "id": "aeqr://lutheraninstitute/ae-tv/ch4",
+  "kind": "channel",
+  "name": "🏙️ æCiudad · Seúl",
+  "version": "0.1.0",
+  "parent": "aeqr://lutheraninstitute/ae-tv",
+  "location": {
+    "repo": "https://github.com/LutheranInstitute/ae-tv",
+    "path": "aeqr/ch4.svg",
+    "render": "https://tv.xn--l-3fa.app/?ch=4&aeqr=tv-ch4",
+    "badge_png": "https://tv.xn--l-3fa.app/aeqr/ch4.png"
+  },
+  "capabilities": [
+    {
+      "name": "open",
+      "target": "https://tv.xn--l-3fa.app/?ch=4&aeqr=tv-ch4",
+      "risk": "none",
+      "approval": false
+    }
+  ],
+  "authority": {
+    "principal": "Yael Méndez",
+    "inherits_to_forks": false
+  },
+  "invariant": "context inherits, authority doesn't; scanning opens, never acts",
+  "provenance": {
+    "license": {
+      "code": "MIT",
+      "content": "CC BY 4.0"
+    },
+    "source": "canales.json (mirror of HF Space CommandPrompt/ae)"
+  },
+  "witness": {
+    "alg": "sha256",
+    "of": "aeqr/ch4.svg",
+    "digest": "7a475f4688228d5e7ff6efac2224b9ce9584b8c94cb4eca7372681b2b374e26a"
+  }
+}

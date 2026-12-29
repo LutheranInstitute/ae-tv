@@ -1,0 +1,39 @@
+{
+  "schema": "aeqr 0.1",
+  "id": "aeqr://lutheraninstitute/ae-tv/ch10",
+  "kind": "channel",
+  "name": "📻 NPR · Texas Public Radio",
+  "version": "0.1.0",
+  "parent": "aeqr://lutheraninstitute/ae-tv",
+  "location": {
+    "repo": "https://github.com/LutheranInstitute/ae-tv",
+    "path": "aeqr/ch10.svg",
+    "render": "https://tv.xn--l-3fa.app/?ch=10&aeqr=tv-ch10",
+    "badge_png": "https://tv.xn--l-3fa.app/aeqr/ch10.png"
+  },
+  "capabilities": [
+    {
+      "name": "open",
+      "target": "https://tv.xn--l-3fa.app/?ch=10&aeqr=tv-ch10",
+      "risk": "none",
+      "approval": false
+    }
+  ],
+  "authority": {
+    "principal": "Yael Méndez",
+    "inherits_to_forks": false
+  },
+  "invariant": "context inherits, authority doesn't; scanning opens, never acts",
+  "provenance": {
+    "license": {
+      "code": "MIT",
+      "content": "CC BY 4.0"
+    },
+    "source": "canales.json (mirror of HF Space CommandPrompt/ae)"
+  },
+  "witness": {
+    "alg": "sha256",
+    "of": "aeqr/ch10.svg",
+    "digest": "a8701f592a94c82ac1aa72814f551d5e8dc948591e9692922b92182fa2a60016"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "schema": "aeqr 0.1",
+  "id": "aeqr://lutheraninstitute/ae-tv/ch27",
+  "kind": "channel",
+  "name": "🪽 Teknium 2026 · Hermes Agent",
+  "version": "0.1.0",
+  "parent": "aeqr://lutheraninstitute/ae-tv",
+  "location": {
+    "repo": "https://github.com/LutheranInstitute/ae-tv",
+    "path": "aeqr/ch27.svg",
+    "render": "https://tv.xn--l-3fa.app/?ch=27&aeqr=tv-ch27",
+    "badge_png": "https://tv.xn--l-3fa.app/aeqr/ch27.png"
+  },
+  "capabilities": [
+    {
+      "name": "open",
+      "target": "https://tv.xn--l-3fa.app/?ch=27&aeqr=tv-ch27",
+      "risk": "none",
+      "approval": false
+    }
+  ],
+  "authority": {
+    "principal": "Yael Méndez",
+    "inherits_to_forks": false
+  },
+  "invariant": "context inherits, authority doesn't; scanning opens, never acts",
+  "provenance": {
+    "license": {
+      "code": "MIT",
+      "content": "CC BY 4.0"
+    },
+    "source": "canales.json (mirror of HF Space CommandPrompt/ae)"
+  },
+  "witness": {
+    "alg": "sha256",
+    "of": "aeqr/ch27.svg",
+    "digest": "46a811475211981b2647340216ec0c66cfc365cfe4fece9fac137b60ef77044d"
+  }
+}

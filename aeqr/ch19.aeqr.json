@@ -1,0 +1,39 @@
+{
+  "schema": "aeqr 0.1",
+  "id": "aeqr://lutheraninstitute/ae-tv/ch19",
+  "kind": "channel",
+  "name": "🧿 NEUROMITOSIS",
+  "version": "0.1.0",
+  "parent": "aeqr://lutheraninstitute/ae-tv",
+  "location": {
+    "repo": "https://github.com/LutheranInstitute/ae-tv",
+    "path": "aeqr/ch19.svg",
+    "render": "https://tv.xn--l-3fa.app/?ch=19&aeqr=tv-ch19",
+    "badge_png": "https://tv.xn--l-3fa.app/aeqr/ch19.png"
+  },
+  "capabilities": [
+    {
+      "name": "open",
+      "target": "https://tv.xn--l-3fa.app/?ch=19&aeqr=tv-ch19",
+      "risk": "none",
+      "approval": false
+    }
+  ],
+  "authority": {
+    "principal": "Yael Méndez",
+    "inherits_to_forks": false
+  },
+  "invariant": "context inherits, authority doesn't; scanning opens, never acts",
+  "provenance": {
+    "license": {
+      "code": "MIT",
+      "content": "CC BY 4.0"
+    },
+    "source": "canales.json (mirror of HF Space CommandPrompt/ae)"
+  },
+  "witness": {
+    "alg": "sha256",
+    "of": "aeqr/ch19.svg",
+    "digest": "bc1f3c6a7e5ab02ee1888ddd184986ee5848e87ba56f372b3162236bc63cb0c1"
+  }
+}

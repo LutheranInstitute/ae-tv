@@ -1,0 +1,39 @@
+{
+  "schema": "aeqr 0.1",
+  "id": "aeqr://lutheraninstitute/ae-tv/ch28",
+  "kind": "channel",
+  "name": "✈️ Fleet Connect",
+  "version": "0.1.0",
+  "parent": "aeqr://lutheraninstitute/ae-tv",
+  "location": {
+    "repo": "https://github.com/LutheranInstitute/ae-tv",
+    "path": "aeqr/ch28.svg",
+    "render": "https://tv.xn--l-3fa.app/?ch=28&aeqr=tv-ch28",
+    "badge_png": "https://tv.xn--l-3fa.app/aeqr/ch28.png"
+  },
+  "capabilities": [
+    {
+      "name": "open",
+      "target": "https://tv.xn--l-3fa.app/?ch=28&aeqr=tv-ch28",
+      "risk": "none",
+      "approval": false
+    }
+  ],
+  "authority": {
+    "principal": "Yael Méndez",
+    "inherits_to_forks": false
+  },
+  "invariant": "context inherits, authority doesn't; scanning opens, never acts",
+  "provenance": {
+    "license": {
+      "code": "MIT",
+      "content": "CC BY 4.0"
+    },
+    "source": "canales.json (mirror of HF Space CommandPrompt/ae)"
+  },
+  "witness": {
+    "alg": "sha256",
+    "of": "aeqr/ch28.svg",
+    "digest": "f48ebaf825e9136da5d9a47189d9e0d2d610f5f14accbe454a63adf5490f8a17"
+  }
+}

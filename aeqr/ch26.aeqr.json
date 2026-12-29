@@ -1,0 +1,39 @@
+{
+  "schema": "aeqr 0.1",
+  "id": "aeqr://lutheraninstitute/ae-tv/ch26",
+  "kind": "channel",
+  "name": "🔬 æ://space · Atlas 4D",
+  "version": "0.1.0",
+  "parent": "aeqr://lutheraninstitute/ae-tv",
+  "location": {
+    "repo": "https://github.com/LutheranInstitute/ae-tv",
+    "path": "aeqr/ch26.svg",
+    "render": "https://tv.xn--l-3fa.app/?ch=26&aeqr=tv-ch26",
+    "badge_png": "https://tv.xn--l-3fa.app/aeqr/ch26.png"
+  },
+  "capabilities": [
+    {
+      "name": "open",
+      "target": "https://tv.xn--l-3fa.app/?ch=26&aeqr=tv-ch26",
+      "risk": "none",
+      "approval": false
+    }
+  ],
+  "authority": {
+    "principal": "Yael Méndez",
+    "inherits_to_forks": false
+  },
+  "invariant": "context inherits, authority doesn't; scanning opens, never acts",
+  "provenance": {
+    "license": {
+      "code": "MIT",
+      "content": "CC BY 4.0"
+    },
+    "source": "canales.json (mirror of HF Space CommandPrompt/ae)"
+  },
+  "witness": {
+    "alg": "sha256",
+    "of": "aeqr/ch26.svg",
+    "digest": "4676a58735e86c2f6b0bf5c98e3f41f0b1c45bde79d8678346a1ceee8bf0ef0f"
+  }
+}
