@@ -95,14 +95,14 @@ html.carga .glass{animation:backlight .7s steps(6,end)}@keyframes backlight{0%{f
 .toast{position:absolute;left:50%;top:18%;transform:translate(-50%,-50%) scale(.9);z-index:60;pointer-events:none;opacity:0;font:800 max(13px,calc(3.4*var(--u)))/1 var(--mono);letter-spacing:.06em;padding:calc(2.6*var(--u)) calc(3.4*var(--u));background:var(--deep);color:var(--lcd);border:calc(.6*var(--u)) solid var(--lcd);border-radius:4px;white-space:nowrap;transition:opacity .2s,transform .2s}
 .toast.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
 .aip-rail{grid-area:top;z-index:61}.aip-rail .field-launch{flex:none;color:inherit;text-decoration:underline;text-underline-offset:3px}.aip-signal span{display:inline-block;animation:aip-tick 30s linear infinite}.aip-signal.paused{overflow-x:auto}.aip-signal.paused span{animation:none}@keyframes aip-tick{0%,18%{transform:translateX(0)}100%{transform:translateX(-100%)}}@media(prefers-reduced-motion:reduce){.aip-signal{overflow-x:auto}.aip-signal span{animation:none}}</style><link rel="manifest" href="./brand/tv.webmanifest"><link rel="apple-touch-icon" href="./brand/icon-192.png"><link rel="stylesheet" href="./brand/brand.css"><script src="./brand/brand.js" defer></script>
-<script src="./gaemr.js"></script><style>#guide.gaemr .list,#guide.gaemr .guide-tools{display:none!important}#gpad{min-height:160px;height:100%;padding:6px 0 2px}</style>
+<script src="./gaemr.js"></script><script src="./medi/bench.js"></script><style>#mediCard{z-index:5;background:color-mix(in srgb,#000 82%,transparent)}#mediCard .mb{display:flex;gap:calc(2*var(--u));justify-content:center;flex-wrap:wrap}#mediCard button{font:inherit;font-size:.8em;padding:calc(1.2*var(--u)) calc(2.4*var(--u));border-radius:calc(1*var(--u));border:2px solid var(--lcd);background:transparent;color:var(--lcd)}#mediCard #mediGo{background:var(--lcd);color:#000}#mediCard b{font-size:clamp(20px,6cqw,34px)!important;line-height:1.1}#mediMsg{font-weight:600;font-size:clamp(13px,3.8cqw,17px);line-height:1.45;opacity:.92;max-width:34ch;margin:auto}#mediCard button{font-size:clamp(13px,3.8cqw,16px)!important}.row .pz{font-size:.8em;margin-left:.3em}</style><style>#guide.gaemr .list,#guide.gaemr .guide-tools{display:none!important}#gpad{min-height:160px;height:100%;padding:6px 0 2px}</style>
 </head><body>
 <div class="frame" id="frame">
-  <div class="aip-rail" data-duplicate="https://huggingface.co/spaces/CommandPrompt/ae?duplicate=true"><a href="https://myaelmendez.github.io/aipodcast_me/discover.html" target="_blank" rel="noopener">aiPODCAST.me</a><div class="aip-signal" id="tkTop"><span id="tkNow"></span></div><button type="button" id="tkPause" aria-label="Pausar ticker" aria-pressed="false">Ⅱ</button><a class="field-launch" id="fieldTop" href="./tv-field.html" aria-label="Explorar canales en el campo de partículas">Campo</a><button type="button" id="aipGuide" aria-label="Alternar guía y pantalla completa">Guía</button><button type="button" class="aip-copy">Mi app</button></div>
+  <div class="aip-rail" data-duplicate="https://huggingface.co/spaces/CommandPrompt/ae?duplicate=true"><a href="https://myaelmendez.github.io/aipodcast_me/discover.html" target="_blank" rel="noopener">aiPODCAST.me</a><div class="aip-signal" id="tkTop"><span id="tkNow"></span></div><button type="button" id="tkPause" aria-label="Pausar ticker" aria-pressed="false">Ⅱ</button><a class="field-launch" id="fieldTop" href="./tv-field.html" aria-label="Explorar canales en el campo de partículas">Campo</a><button type="button" id="medi" aria-label="Medí este aparato: qué tan rápido piensa">📏 Medí</button><button type="button" id="aipGuide" aria-label="Alternar guía y pantalla completa">Guía</button><button type="button" class="aip-copy">Mi app</button></div>
 
   <section class="glass" id="tv" aria-label="Pantalla">
     <div class="status" id="tvStatus"><span class="cnt" id="chLabel">æ TV · CH 01</span><button class="vp" id="vp" type="button" data-fmt="AUTO" aria-label="Formato de pantalla: AUTO, 9:16, 16:9 o LLENO">PILA</button><span class="sig"><i></i><i></i><i></i><i></i></span><button class="batt" id="batt" aria-label="Cargar otro cristal LCD"></button></div>
-    <div class="tube" id="tube"><div class="card" id="off"><b>æ TV</b>Pulsa ⏻ o elige un canal.<br>Cada canal es un mundo æ en vivo.</div><div class="card" id="radio" hidden><b id="raE">📻</b><span id="raN"></span><span id="raQ" style="opacity:.75"></span><audio id="raA" controls preload="none" style="width:100%"></audio></div><div class="snow" id="snow"></div><div class="osd" id="osd"></div><div class="edge t" id="edgeT"></div><div class="edge b" id="edgeB"></div></div>
+    <div class="tube" id="tube"><div class="card" id="off"><b>æ TV</b>Pulsa ⏻ o elige un canal.<br>Cada canal es un mundo æ en vivo.</div><div class="card" id="radio" hidden><b id="raE">📻</b><span id="raN"></span><span id="raQ" style="opacity:.75"></span><audio id="raA" controls preload="none" style="width:100%"></audio></div><div class="card" id="mediCard" hidden><b>📏 Medí tu máquina</b><span id="mediMsg">æ📺 corre nuestro Qwen3-0.6B una vez en este aparato y mide cuántas palabras piensa por segundo. Descarga ~352 MB una sola vez. Nada sale del aparato.</span><span class="mb"><button type="button" id="mediGo">Medir</button><button type="button" id="mediNo">Ahora no</button></span></div><div class="snow" id="snow"></div><div class="osd" id="osd"></div><div class="edge t" id="edgeT"></div><div class="edge b" id="edgeB"></div></div>
   </section>
 
   <section class="glass" id="guide" aria-label="Guía de canales">
@@ -136,18 +136,18 @@ let c=0,prev=0,on=false,osdT;
 const vista=()=>{const a=innerWidth/innerHeight;return a>=1.2?"tríptico":a>=2/3&&innerWidth>=600?"díptico":"pila"};
 const vpRead=()=>{const v=vista();H.dataset.vista=v;$("vp").textContent=`${innerWidth}×${innerHeight} · ${v.toUpperCase()}`;if(typeof CH!=="undefined"&&CH.length)fmtApply()};
 // guide
-function guide(){let g0="";$("list").innerHTML=CH.map((x,k)=>{const h=x[0]!==g0?`<div class="grp">${(g0=x[0])}</div>`:"";return h+`<div class="row" role="option" tabindex="0" data-k="${k}"><span class="n">${p2(k+1)}</span><span class="e">${x[1]}</span><span class="t"><b>${x[2]}</b><span>${x[3]}</span></span></div>`}).join("");
+function guide(){let g0="";$("list").innerHTML=CH.map((x,k)=>{const h=x[0]!==g0?`<div class="grp">${(g0=x[0])}</div>`:"";return h+`<div class="row" role="option" tabindex="0" data-k="${k}"><span class="n">${p2(k+1)}</span><span class="e">${x[1]}</span><span class="t"><b>${x[2]}${x[8]?'<span class="pz" title="Canal que piensa">🧠</span>':""}</b><span>${x[3]}</span></span></div>`}).join("");
 $("guideLabel").textContent=`GUÍA · ${CH.length} CANALES`}
 function ticker(){const x=CH[c],n=CH[(c+1)%CH.length];$("tkNow").textContent=`${on?"AHORA":"EN ESPERA"} · CH ${p2(c+1)} · ${x[2]}  /  DESPUÉS · CH ${p2((c+1)%CH.length+1)} · ${n[2]} · #OSW`}
 function tune(k,fx=true){if(k!==c)prev=c;c=(k+CH.length)%CH.length;$("fieldTop").href=$("fieldLink").href="./tv-field.html?ch="+(c+1);const x=CH[c];on=true;$("pw").classList.remove("pw");
   $("off").hidden=true;let f=$("tube").querySelector("iframe");const ra=$("radio");
   if(x[6]){if(f)f.remove();ra.hidden=false;$("raE").textContent=x[1];$("raN").textContent=x[2];$("raQ").textContent=x[3];const au=$("raA");if(au.getAttribute("src")!==x[6]){au.src=x[6]}const pl=au.play();if(pl&&pl.catch)pl.catch(()=>{$("raQ").textContent=x[3]+" · toca ▶"})}
   else{stopRadio();if(!f){f=document.createElement("iframe");f.allow="autoplay; fullscreen; clipboard-write; encrypted-media; picture-in-picture";f.setAttribute("referrerpolicy","strict-origin-when-cross-origin");$("tube").prepend(f)}
-  f.title=`CH ${p2(c+1)} · ${x[2]}`;f.src=x[4]}
+  f.title=`CH ${p2(c+1)} · ${x[2]}`;const u=withVoz(x[4],x);if(f.src!==u)f.src=u}
   fmtApply();
   $("chLabel").textContent=`æ TV · CH ${p2(c+1)} · ${x[2]}`;$("nowName").textContent=x[2];$("nowDesc").textContent=x[3];$("nowRoute").textContent=`CH ${p2(c+1)} · ${x[0]} · ${x[5].replace("https://","")}`;$("nowOpen").href=x[5];
   document.querySelectorAll(".row").forEach(r=>{const m=+r.dataset.k===c;r.classList.toggle("on",m);r.setAttribute("aria-selected",m);if(m)r.scrollIntoView({block:"nearest",behavior:"smooth"})});
-  $("osd").innerHTML=`${p2(c+1)}<small>${x[2].toUpperCase()}</small>`;$("osd").classList.add("on");clearTimeout(osdT);osdT=setTimeout(()=>$("osd").classList.remove("on"),2200);
+  $("osd").innerHTML=`${p2(c+1)}<small>${x[2].toUpperCase()}</small>${x[8]?`<small>${engineOf(x)==="modelo"?"🧠 VOCES EN ESTE APARATO":"✍️ LÍNEAS ESCRITAS"}</small>`:""}`;$("osd").classList.add("on");clearTimeout(osdT);osdT=setTimeout(()=>$("osd").classList.remove("on"),2200);
   if(fx){const s=$("snow");s.classList.remove("on");void s.offsetWidth;s.classList.add("on")}
   try{history.replaceState(null,"",`?ch=${c+1}${location.search.match(/tema=[^&]*/)?"&"+location.search.match(/tema=[^&]*/)[0]:""}`)}catch{}
   gaemrMode(x[0]==="GÆMR");ticker()}
@@ -182,7 +182,30 @@ const paint=()=>{H.style.setProperty("--lcd",v.background);H.style.setProperty("
 $("batt").onclick=()=>{let k=themes.findIndex(t=>t[1].toLowerCase()===v.background.toLowerCase());k=(k+1)%themes.length;v={...v,background:themes[k][1],ink:themes[k][2]};paint();try{localStorage.setItem("ae-pager-lcd",JSON.stringify(v))}catch{}
   H.classList.remove("carga");void H.offsetWidth;H.classList.add("carga");const t=$("toast");t.textContent=`▣ ${k+1}/${themes.length} · ${themes[k][0]}`;t.classList.add("on");clearTimeout(t._t);t._t=setTimeout(()=>{t.classList.remove("on");H.classList.remove("carga")},1100)};
 addEventListener("resize",vpRead);vpRead();
-const start=()=>{guide();const q=+qs.get("ch");tune(q>=1&&q<=CH.length?q-1:0,false)};
-fetch("canales.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(j=>{const L=j&&Array.isArray(j.canales)?j.canales.filter(x=>x&&x.nombre&&(x.embed||x.audio)).map(x=>[x.grupo||"",x.emoji||"📺",x.nombre,x.que||"",x.embed||"",x.pagina||x.embed||x.audio,x.audio||"",x.formato||""]):[];if(L.length)CH=L}).catch(()=>{}).finally(start);
+// 📏 MEDÍ · recipes/medi of 📺.llm: æ TV measures this device once; the band picks each 🧠 channel's engine (evals/engine.json).
+// fluida or despacio → the model speaks on this device (?voces=modelo); below, or no WebGPU → written lines (?voces=escritas). Evidence ≠ Authority: the viewer can measure again.
+const MK="ae.tv.medi",MNO="ae.tv.medi.no",GOOD=["fluida","despacio"];let MD=null,mRun=false;try{MD=JSON.parse(localStorage.getItem(MK))}catch{}
+const engineOf=x=>x&&x[8]?(MD&&GOOD.includes(MD.band)?"modelo":"escritas"):"";
+function withVoz(u,x){const e=engineOf(x);if(!e||!u)return u;try{const U=new URL(u);U.searchParams.set("voces",e);return U.href}catch{return u}}
+const bandEs=id=>{const B=window.BENCH;const b=B&&(B.BANDS.find(z=>z.id===id)||(B.NOGPU.id===id&&B.NOGPU));return b?b.es:id};
+function mediChip(){const b=$("medi");b.textContent=!MD?"📏 Medí":MD.webgpu?`📏 ${MD.decode_tps} t/s`:"📏 sin GPU";b.title=MD?bandEs(MD.band):"Medí este aparato"}
+function mediSave(){try{localStorage.setItem(MK,JSON.stringify(MD))}catch{}mediChip();guide();if(on&&CH[c]&&CH[c][8])tune(c,false)}
+function mediShow(){$("mediCard").hidden=false;if(!mRun){$("mediGo").hidden=false;$("mediGo").textContent=MD?"Medir otra vez":"Medir";$("mediNo").textContent=MD?"Cerrar":"Ahora no";
+  $("mediMsg").textContent=MD?`Última medida: ${MD.webgpu?MD.decode_tps+" tokens/s · ":""}${bandEs(MD.band)}. ${GOOD.includes(MD.band)?"Los canales 🧠 piensan en este aparato.":"Los canales 🧠 usan líneas escritas."}`:"æ📺 corre nuestro Qwen3-0.6B una vez en este aparato y mide cuántas palabras piensa por segundo. Descarga ~352 MB una sola vez. Nada sale del aparato."}}
+async function medir(){const B=window.BENCH,msg=$("mediMsg");if(mRun)return;mRun=true;$("mediGo").hidden=true;$("mediNo").textContent="Cerrar";const dev=(navigator.userAgent||"").slice(0,160);
+  try{const ad=navigator.gpu?await navigator.gpu.requestAdapter().catch(()=>null):null;
+    if(!B||!ad){MD=B?B.record([],{webgpu:false,device:dev}):{webgpu:false,band:"sin-webgpu"};MD.at=new Date().toISOString();mediSave();msg.textContent="Sin WebGPU en este navegador. Los canales 🧠 usan líneas escritas.";return}
+    const t0=performance.now(),mod=await import(B.SOURCE.runtime);
+    const eng=await mod.CreateMLCEngine(B.MODEL,{initProgressCallback:r=>{msg.textContent=`Descargando el modelo una vez · ${Math.round((r&&r.progress||0)*100)}%`}});const load=(performance.now()-t0)/1000;
+    const R=B.RUN,m=[{role:"user",content:B.PROMPT.es}],ask=async()=>{const t=performance.now();const rep=await eng.chat.completions.create({messages:m,temperature:R.temperature,seed:R.seed,max_tokens:R.max_tokens});return[B.one(rep,(performance.now()-t)/1000),rep]};
+    for(let i=0;i<R.warmup;i++){msg.textContent="Calentando…";await ask()}
+    const runs=[];let last=null;for(let i=0;i<R.runs;i++){msg.textContent=`Midiendo ${i+1}/${R.runs}…`;const[o,rep]=await ask();runs.push(o);last=rep}
+    MD=B.record(runs,{webgpu:true,load_s:load,device:dev,out:(last&&last.choices&&last.choices[0]&&last.choices[0].message&&last.choices[0].message.content||"").slice(0,400)});MD.at=new Date().toISOString();
+    try{eng.unload&&await eng.unload()}catch{}mediSave();
+    msg.textContent=`${MD.decode_tps} tokens/s · ${bandEs(MD.band)}. ${GOOD.includes(MD.band)?"Los canales 🧠 piensan en este aparato.":"Los canales 🧠 usan líneas escritas."}`}
+  catch(e){msg.textContent="No se pudo medir: "+String(e&&e.message||e).slice(0,140)}finally{mRun=false}}
+$("medi").onclick=e=>{e.stopPropagation();mediShow()};$("mediGo").onclick=medir;$("mediNo").onclick=()=>{$("mediCard").hidden=true;if(!MD)try{localStorage.setItem(MNO,"1")}catch{}};mediChip();
+const start=()=>{guide();const q=+qs.get("ch");tune(q>=1&&q<=CH.length?q-1:0,false);let no=null;try{no=localStorage.getItem(MNO)}catch{}if(!MD&&!no||qs.get("medi")!==null)mediShow()};
+fetch("canales.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(j=>{const L=j&&Array.isArray(j.canales)?j.canales.filter(x=>x&&x.nombre&&(x.embed||x.audio)).map(x=>[x.grupo||"",x.emoji||"📺",x.nombre,x.que||"",x.embed||"",x.pagina||x.embed||x.audio,x.audio||"",x.formato||"",x.piensa||""]):[];if(L.length)CH=L}).catch(()=>{}).finally(start);
 })();
 </script></body></html>

@@ -1,5 +1,5 @@
 {
-  "_molt": "æ TV · el caparazón. Haz 🦀 molt de este Space y edita solo este archivo: tu lineup sale al aire. Cada canal: grupo, emoji, nombre, que, pagina y uno de embed (una página o video en iframe) o audio (stream mp3/aac). El primero abre por defecto; ?ch=N sintoniza otro. Opcional: formato (\"9:16\" o \"16:9\") da forma a la pantalla; el chip de arriba la cambia (AUTO · 9:16 · 16:9 · LLENO).",
+  "_molt": "æ TV · el caparazón. Haz 🦀 molt de este Space y edita solo este archivo: tu lineup sale al aire. Cada canal: grupo, emoji, nombre, que, pagina y uno de embed (una página o video en iframe) o audio (stream mp3/aac). El primero abre por defecto; ?ch=N sintoniza otro. Opcional: formato (\"9:16\" o \"16:9\") da forma a la pantalla; el chip de arriba la cambia (AUTO · 9:16 · 16:9 · LLENO). Opcional: piensa (\"voces\") marca un canal 🧠 que piensa; æ TV le pasa ?voces=modelo si este aparato se midió fluida o despacio (📏), si no ?voces=escritas.",
   "canales": [
     {
       "grupo": "PORTADA",
@@ -295,7 +295,8 @@
       "nombre": "Zacapa",
       "que": "Atitlán → Zacapa · clases bajo la ceiba, voces opcionales",
       "embed": "https://xn--l-3fa.net/zacapa/",
-      "pagina": "https://xn--l-3fa.net/zacapa/"
+      "pagina": "https://xn--l-3fa.net/zacapa/",
+      "piensa": "voces"
     },
     {
       "grupo": "GÆMR",
@@ -311,7 +312,8 @@
       "nombre": "IZABAL",
       "que": "El Estor → Livingston · cuida a los manatíes en El Golfete",
       "embed": "https://xn--l-3fa.net/izabal/",
-      "pagina": "https://xn--l-3fa.net/izabal/"
+      "pagina": "https://xn--l-3fa.net/izabal/",
+      "piensa": "voces"
     },
     {
       "grupo": "GÆMR",
