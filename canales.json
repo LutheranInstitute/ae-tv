@@ -1,5 +1,5 @@
 {
-  "_molt": "æ TV · el caparazón. Haz 🦀 molt de este Space y edita solo este archivo: tu lineup sale al aire. Cada canal: grupo, emoji, nombre, que, pagina y uno de embed (una página o video en iframe) o audio (stream mp3/aac). El primero abre por defecto; ?ch=N sintoniza otro.",
+  "_molt": "æ TV · el caparazón. Haz 🦀 molt de este Space y edita solo este archivo: tu lineup sale al aire. Cada canal: grupo, emoji, nombre, que, pagina y uno de embed (una página o video en iframe) o audio (stream mp3/aac). El primero abre por defecto; ?ch=N sintoniza otro. Opcional: formato (\"9:16\" o \"16:9\") da forma a la pantalla; el chip de arriba la cambia (AUTO · 9:16 · 16:9 · LLENO).",
   "canales": [
     {
       "grupo": "PORTADA",
@@ -367,7 +367,8 @@
       "nombre": "@rgvkuba · 01",
       "que": "Yael en TikTok",
       "embed": "https://www.tiktok.com/player/v1/7624621550918110494?music_info=1&description=1",
-      "pagina": "https://www.tiktok.com/@rgvkuba/video/7624621550918110494"
+      "pagina": "https://www.tiktok.com/@rgvkuba/video/7624621550918110494",
+      "formato": "9:16"
     },
     {
       "grupo": "TIKTOK",
@@ -375,7 +376,8 @@
       "nombre": "@rgvkuba · 02",
       "que": "Yael en TikTok",
       "embed": "https://www.tiktok.com/player/v1/7635410613602176286?music_info=1&description=1",
-      "pagina": "https://www.tiktok.com/@rgvkuba/video/7635410613602176286"
+      "pagina": "https://www.tiktok.com/@rgvkuba/video/7635410613602176286",
+      "formato": "9:16"
     },
     {
       "grupo": "ATLAS",
@@ -383,7 +385,8 @@
       "nombre": "æ://space · 4D",
       "que": "GitHub y Hugging Face en x·y·z·æ · Asimov propone, vos mantenés para decidir",
       "embed": "https://lutheraninstitute.github.io/aeee-lab/lab/home/space/",
-      "pagina": "https://lutheraninstitute.github.io/aeee-lab/lab/home/space/"
+      "pagina": "https://lutheraninstitute.github.io/aeee-lab/lab/home/space/",
+      "formato": "9:16"
     }
   ]
 }
