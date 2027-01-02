@@ -3,18 +3,20 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex"><meta name="color-scheme" content="dark">
 <title>æ TV · HARK·SITES</title>
+<!-- HARK·SITES channels · each Page gets a film made of code (canvas 2D, seeded, no video file) · MIT · LutheranInstitute/ae-tv -->
 <style>
 html,body{margin:0;height:100%;background:#0E0E0C;color:#EFE6D2;font-family:Georgia,"EB Garamond",serif}
-main{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:18px;box-sizing:border-box;border:1px solid #E8B53A}
-.e{font-size:clamp(40px,12vw,88px);line-height:1}
-h1{font-weight:400;margin:.3em 0 .15em;font-size:clamp(20px,5vw,34px)}
-p{margin:0 0 1em;opacity:.85;font-size:clamp(14px,3.4vw,18px)}
+main{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:12px;box-sizing:border-box;border:1px solid #E8B53A;gap:8px}
+canvas{width:min(100%,62vh,560px);aspect-ratio:16/9;display:block;border:1px solid #3a3424}
+h1{font-weight:400;margin:2px 0 0;font-size:clamp(18px,4.4vw,28px)}
+p{margin:0;opacity:.85;font-size:clamp(13px,3.2vw,16px)}
 a.b{display:inline-block;min-height:44px;line-height:44px;padding:0 22px;background:#E8B53A;color:#0E0E0C;text-decoration:none;font-weight:700;border-radius:2px}
-small{display:block;margin-top:1em;font-family:ui-monospace,Menlo,monospace;font-size:11px;opacity:.6}
+small{display:block;font-family:ui-monospace,Menlo,monospace;font-size:11px;opacity:.6}
 </style></head><body><main>
-<div class="e" id="e">📺</div><h1 id="n">HARK·SITES</h1><p id="q"></p>
+<canvas id="c" width="960" height="540" role="img"></canvas>
+<h1 id="n">HARK·SITES</h1><p id="q"></p>
 <a class="b" id="a" target="_blank" rel="noopener">Abrir en Hark ↗</a>
-<small>hark.com no se deja incrustar · se abre aparte · æ:/tv.æl.app/sites</small>
+<small>hark.com no se deja incrustar · esta película es código, la Page se abre aparte · æ:/tv.æl.app/sites</small>
 </main><script>
 var S={
  "private-client":["🔐","Private Client Demo","æ://PRIVATE CLIENT · la simulación","b495c48e-6889-4d98-89aa-832f7985b317"],
@@ -22,6 +24,59 @@ var S={
  "aesymov":["🤖","æsymov Viewport Face","La cara que siente el væwport","2173f067-840b-44f2-85af-e444becee743"],
  "cli-llc":["⌨️","CLI LLC","Cli in, llc out","7c9fb370-d86f-4106-bfa8-78a0bf7252d2"]};
 var k=new URLSearchParams(location.search).get("s"),s=S[k];
-if(s){e.textContent=s[0];n.textContent=s[1];q.textContent=s[2];a.href="https://hark.com/site/"+s[3]+"?hark_region=us";document.title="æ TV · "+s[1];}
-else{a.style.display="none";q.textContent="Elegí un canal HARK·SITES en la guía.";}
+var cv=document.getElementById("c"),g=cv.getContext("2d"),W=960,H=540;
+var reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function txt(t,x,y,f,c,al){g.font=f;g.fillStyle=c;g.textAlign=al||"left";g.fillText(t,x,y)}
+function hx(n){var h=2166136261;for(var i=0;i<n.length;i++){h^=n.charCodeAt(i);h=Math.imul(h,16777619)}return("0000000"+(h>>>0).toString(16)).slice(-8)}
+var F={
+// 1 · PRIVATE CLIENT: the six-step flow, authority rises only at the human step
+"private-client":function(t){var T=18,u=t%T,st=Math.min(5,Math.floor(u/3)),ink="#111",blue="#3B7DD8";
+ g.fillStyle="#F4EFE4";g.fillRect(0,0,W,H);
+ [["#F2C94C",0],[blue,1],["#4CAF50",2]].forEach(function(q){g.fillStyle=q[0];g.fillRect(40,34+q[1]*14,12,12)});
+ txt("æ://PRIVATE CLIENT",64,56,"700 26px Helvetica,Arial,sans-serif",ink);
+ txt("SIMULACIÓN · DINERO DE PAPEL · NO ES ASESORÍA",W-40,56,"12px ui-monospace,monospace","#8a7f6a","right");
+ var names=["SCAN","MANIFEST","IDENTITY","BROKER","ORDER","RECEIPT"];
+ g.strokeStyle=ink;g.lineWidth=1;g.beginPath();g.moveTo(80,110);g.lineTo(880,110);g.stroke();
+ names.forEach(function(nm,i){var x=80+i*160;g.fillStyle=i<=st?(i==5?"#4CAF50":blue):"#F4EFE4";g.beginPath();g.arc(x,110,9,0,7);g.fill();g.stroke();txt(nm,x,138,"11px ui-monospace,monospace",i==st?ink:"#8a7f6a","center")});
+ var L=[["Escanear nunca da permiso.","æQR · conceptual"],["resolve ✓ read ✓ verify ✓ open","publish · execute · pay = solo humano"],["LinkedIn = quién eres.","Passkey = qué puedes hacer."],["Paper (mock) · en vivo","cash $10,000.00"],["NKE $37.88 · $100 → 2.639 sh ≈ $99.97","Aprobar con passkey"],["orden llena · æ2 solo esta orden","recibos encadenados desde GENESIS"]][st];
+ txt(L[0],W/2,260,"700 34px Helvetica,Arial,sans-serif",ink,"center");txt(L[1],W/2,306,"20px ui-monospace,monospace",blue,"center");
+ var au=st>=4&&u%3>1.5||st==5?"æ2":"æ0";g.strokeStyle=au=="æ2"?"#4CAF50":ink;g.strokeRect(W/2-70,350,140,52);txt("autoridad "+au,W/2,384,"18px ui-monospace,monospace",g.strokeStyle,"center");
+ if(st==5){var p="GENESIS";for(var i=0;i<3;i++){var h=hx(p+i);txt("#"+h+"  ←  "+p.slice(0,8),W/2,430+i*22,"14px ui-monospace,monospace","#4a4436","center");p=h}}
+ txt("Many agents. One principal.",W/2,H-24,"italic 15px Georgia,serif","#8a7f6a","center")},
+// 2 · NIKE: the key closes on a line, the low in red
+"nike":function(t){var u=Math.min(1,(t%14)/9),ink="#111",blue="#3B7DD8",red="#D2332B";
+ g.fillStyle="#F4EFE4";g.fillRect(0,0,W,H);
+ txt("JUST DO IT?",48,70,"700 44px Helvetica,Arial,sans-serif",ink);txt("NIKE AT A 13-YEAR LOW",48,100,"700 18px Helvetica,Arial,sans-serif",blue);
+ var P=[[2021.87,170,"Nov 2021 · >$170"],[2026.63,39.09,"Aug 17, 2026 · $39.09"],[2026.80,37.88,"Oct 20, 2026 · $37.88"]];
+ function X(y){return 110+(y-2021.5)/(5.5)*760}function Y(v){return 470-(v/180)*300}
+ g.strokeStyle="#cfc6b3";g.lineWidth=1;[50,100,150].forEach(function(v){g.beginPath();g.moveTo(100,Y(v));g.lineTo(890,Y(v));g.stroke();txt("$"+v,94,Y(v)+4,"12px ui-monospace,monospace","#8a7f6a","right")});
+ var seg=u*2;g.strokeStyle=ink;g.lineWidth=2.5;g.beginPath();g.moveTo(X(P[0][0]),Y(P[0][1]));
+ for(var i=1;i<3;i++){var f=Math.max(0,Math.min(1,seg-(i-1)));if(f<=0)break;g.lineTo(X(P[i-1][0]+(P[i][0]-P[i-1][0])*f),Y(P[i-1][1]+(P[i][1]-P[i-1][1])*f))}g.stroke();
+ P.forEach(function(p,i){if(seg>=i-.02){var low=i==2;g.fillStyle=low?red:ink;g.beginPath();g.arc(X(p[0]),Y(p[1]),low?8:5,0,7);g.fill();txt(p[2],i==0?X(p[0])+12:X(p[0])+(low?14:-14),i==0?Y(p[1])-8:low?Y(p[1])+32:Y(p[1])-60,"14px ui-monospace,monospace",low?red:ink,i==0?"left":low?"right":"right")}});
+ if(u>=1)txt("~78% below the peak",890,200,"700 30px Helvetica,Arial,sans-serif",red,"right");
+ txt("Three real closes joined by straight lines, not the daily chart. Documentary, not financial advice.",48,H-22,"12px ui-monospace,monospace","#8a7f6a")},
+// 3 · æSYMOV: the face cycles its seven moods, pupil follows an imagined finger
+"aesymov":function(t){var M=[["hold","me acercas · close-up"],["lost","¿quién está? · who's there?"],["tired","¿sigues ahí? · still there?"],["sleep","zzz"],["think","te escucho · listening"],["ready","listo · ready"],["work","trabajando · working"]],i=Math.floor(t/2.4)%7,m=M[i][0];
+ g.fillStyle="#000";g.fillRect(0,0,W,H);g.strokeStyle="rgba(0,243,255,.08)";g.lineWidth=1;for(var x=0;x<W;x+=40){g.beginPath();g.moveTo(x,0);g.lineTo(x,H);g.stroke()}for(var y=0;y<H;y+=40){g.beginPath();g.moveTo(0,y);g.lineTo(W,y);g.stroke()}
+ g.strokeStyle="#00f3ff";g.strokeRect(20,20,W-40,H-40);
+ var cx=W/2+Math.sin(t*.7)*(m=="sleep"?0:14),cy=250+(m=="tired"?14:m=="sleep"?24:0),gold="#D4AF37";
+ g.strokeStyle=gold;g.lineWidth=3;g.beginPath();g.ellipse(cx,cy,150,130,0,0,7);g.stroke();
+ var open=m=="sleep"?0:m=="tired"?.35:m=="hold"?1.25:1,px=Math.cos(t*1.3)*22,py=Math.sin(t*.9)*10;
+ [-55,55].forEach(function(dx){g.beginPath();g.ellipse(cx+dx,cy-20,26,26*open+1,0,0,7);g.stroke();if(open>0){g.fillStyle=gold;g.beginPath();g.arc(cx+dx+px*open,cy-20+py*open,7,0,7);g.fill()}});
+ g.beginPath();var sm=m=="ready"||m=="work"?18:m=="lost"?-12:4;g.moveTo(cx-50,cy+55);g.quadraticCurveTo(cx,cy+55+sm,cx+50,cy+55);g.stroke();
+ if(m=="think"||m=="work"){g.beginPath();g.arc(cx+175,cy-120,10+Math.sin(t*4)*3,0,7);g.stroke()}
+ txt("mood "+m,40,60,"16px ui-monospace,monospace","#dcfff0");txt("æ1 read-only · DEMO",W-40,60,"16px ui-monospace,monospace","#dcfff0","right");
+ txt(M[i][1],W/2,470,"22px ui-monospace,monospace","#00f3ff","center");txt("Human stays root",W/2,H-34,"12px ui-monospace,monospace","#5a7a72","center")},
+// 4 · CLI LLC: a command goes in, a company comes out
+"cli-llc":function(t){var gold="#E8B53A",T=12,u=t%T;g.fillStyle="#07070a";g.fillRect(0,0,W,H);
+ var tick="  CLI IN · LLC OUT · #STARTABUSINESS · >_æ: · MAKE SOMETHING AGENTS WANT ·",off=(t*80)%(tick.length*12);g.save();g.beginPath();g.rect(0,0,W,40);g.clip();for(var r=-1;r<3;r++)txt(tick,r*tick.length*12-off,27,"16px ui-monospace,monospace","rgba(232,181,58,.55)");g.restore();
+ txt("CLI LLC",W/2,130,"700 64px Helvetica,Arial,sans-serif",gold,"center");
+ var L=["$ cli in --name \"mi-negocio\"","> resolviendo nombre ............ ok","> manifiesto ae.json ............ ok","> autoridad: el humano firma ..... ⏳","llc out ▸ mi-negocio LLC (demo)"],per=1.9;
+ for(var i=0;i<L.length;i++){var s=u-i*per;if(s<0)break;var line=L[i].slice(0,Math.floor(s*28));txt(line,150,220+i*48,"24px ui-monospace,monospace",i==4?gold:"#d8d2c0")}
+ var li=Math.min(4,Math.floor(u/per)),ch=li<4||u<5*per?Math.min(L[li].length,Math.floor((u-li*per)*28)):L[4].length;g.font="24px ui-monospace,monospace";if(Math.floor(t*2)%2)txt("▌",150+g.measureText(L[li].slice(0,ch)).width+4,220+li*48,"24px ui-monospace,monospace",gold);
+ txt("Demo: no se forma ninguna empresa aquí. Cli in, llc out.",W/2,H-24,"12px ui-monospace,monospace","#6b6450","center")}
+};
+if(s){document.getElementById("n").textContent=s[1];document.getElementById("q").textContent=s[2];var a=document.getElementById("a");a.href="https://hark.com/site/"+s[3]+"?hark_region=us";document.title="æ TV · "+s[1];cv.setAttribute("aria-label","Película de código: "+s[1]);
+ var f=F[k],t0=performance.now();(function fr(now){f(reduce?11:(now-t0)/1000);if(!reduce)requestAnimationFrame(fr)})(t0);}
+else{document.getElementById("a").style.display="none";cv.style.display="none";document.getElementById("q").textContent="Elegí un canal HARK·SITES en la guía.";}
 </script></body></html>
